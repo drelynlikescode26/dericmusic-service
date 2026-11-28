@@ -13,18 +13,52 @@ document.addEventListener('DOMContentLoaded', () => {
     const status = player.querySelector('.music-status');
     const elapsed = player.querySelector('.elapsed');
     const duration = player.querySelector('.duration');
+    const peaks = audio.dataset.waveform?.split(',').map(Number) || [];
+    const bars = peaks.map(peak => {
+      const bar = document.createElement('span');
+      bar.style.setProperty('--wave-height', `${peak}%`);
+      return bar;
+    });
+    if (bars.length) {
+      const wave = document.createElement('div');
+      wave.className = 'music-wave';
+      wave.setAttribute('aria-hidden', 'true');
+      wave.append(...bars);
+      const scrubber = document.createElement('div');
+      scrubber.className = 'music-wave-scrubber';
+      seek.before(scrubber);
+      scrubber.append(wave, seek);
+      player.classList.add('music-player-wave');
+      seek.step = '0.01';
+    }
     button.setAttribute('aria-label', 'Play ' + title);
     player.querySelector('label').textContent = 'Playback position for ' + title;
     let pending = false;
+    let shownBars = -1;
     function update() {
       const validDuration = Number.isFinite(audio.duration) && audio.duration > 0;
+      const totalTime = validDuration ? audio.duration : Number(audio.dataset.previewSeconds);
+      const displayedDuration = bars.length ? Math.round(totalTime) : totalTime;
+      const currentTime = audio.currentTime || 0;
+      const displayedPosition = bars.length && validDuration && totalTime - currentTime < .025
+        ? displayedDuration : currentTime;
       seek.disabled = !validDuration;
-      seek.max = validDuration ? audio.duration : 100;
-      seek.value = audio.currentTime || 0;
-      seek.setAttribute('aria-valuetext', formatTime(audio.currentTime) + ' of ' + formatTime(audio.duration));
-      elapsed.textContent = formatTime(audio.currentTime || 0);
-      duration.textContent = formatTime(audio.duration);
+      seek.max = validDuration ? (bars.length ? totalTime.toFixed(2) : totalTime) : 100;
+      seek.value = currentTime;
+      seek.setAttribute('aria-valuetext', formatTime(displayedPosition) + ' of ' + formatTime(displayedDuration));
+      elapsed.textContent = formatTime(displayedPosition);
+      duration.textContent = formatTime(displayedDuration);
       const playing = !audio.paused && !audio.ended;
+      player.classList.toggle('is-playing', playing);
+      if (bars.length) {
+        const playedBars = validDuration ? Math.round(bars.length * audio.currentTime / audio.duration) : 0;
+        if (playedBars !== shownBars) {
+          bars.forEach((bar, index) => bar.classList.toggle('is-played', index < playedBars));
+          if (shownBars >= 0) bars[shownBars]?.classList.remove('is-current');
+          bars[playedBars]?.classList.toggle('is-current', playedBars > 0);
+          shownBars = playedBars;
+        }
+      }
       button.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + title);
       button.setAttribute('aria-pressed', String(playing));
       player.querySelector('.play-icon').hidden = playing;

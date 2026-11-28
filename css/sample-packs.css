@@ -177,3 +177,115 @@
     gap: 6px;
   }
 }
+
+.sample-pack-download-note {
+  max-width: 56ch;
+  padding: 12px 16px;
+  border-left: 2px solid #c88176;
+  background: #ffffff08;
+  font-size: .84rem;
+}
+
+.sample-pack-download-note strong {
+  color: var(--paper);
+}
+
+.sample-pack-demo .music-player-wave {
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.music-player-wave .music-play {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #664440;
+  border-radius: 12px;
+  background: #261c1e;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.music-player-wave .music-play:hover {
+  border-color: #e6a497;
+  background: #3d2629;
+}
+
+.music-player-wave .music-play:active {
+  transform: scale(.94);
+}
+
+.music-player-wave.is-playing .music-play {
+  border-color: #f1aa98;
+  background: #873634;
+}
+
+.music-player-wave.is-playing .music-play img:not([hidden]) {
+  animation: reveal-playback-icon .22s ease-out both;
+}
+
+@keyframes reveal-playback-icon {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.music-wave-scrubber {
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: 36px;
+  border-radius: 4px;
+}
+
+.music-wave-scrubber:focus-within {
+  outline: 2px solid #edb26b;
+  outline-offset: 4px;
+}
+
+.music-wave {
+  display: flex;
+  align-items: center;
+  gap: clamp(1px, .14vw, 3px);
+  height: 30px;
+  pointer-events: none;
+}
+
+.music-wave span {
+  flex: 1;
+  height: var(--wave-height);
+  border-radius: 2px;
+  background: #745b59;
+  transition: background .16s ease;
+}
+
+.music-wave-scrubber:hover .music-wave span {
+  background: #a1837e;
+}
+
+.music-wave span.is-played,
+.music-wave-scrubber:hover .music-wave span.is-played {
+  background: #db8276;
+}
+
+.music-player-wave.is-playing .music-wave span.is-current {
+  background: #ffdbcc;
+  box-shadow: 0 0 7px #db8276;
+}
+
+.music-wave-scrubber .music-seek {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+}
+
+.sample-pack-demo .music-player-wave .music-status {
+  color: #efb2a4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-player-wave .music-play,
+  .music-player-wave.is-playing .music-play img:not([hidden]),
+  .music-wave span {
+    animation: none;
+    transition: none;
+  }
+}

@@ -70,7 +70,24 @@
   padding-block: 28px;
 }
 
-.home-pack-cover img {
+.home-pack-arrow {
+  color: var(--muted);
+  font-size: 1.4rem;
+  transition: transform .18s ease, color .18s ease;
+}
+
+.home-pack:hover .home-pack-arrow {
+  color: var(--paper);
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-pack-arrow {
+    transition: none;
+  }
+}
+
+.home-pack-cover {
   width: 100%;
   height: auto;
   border-radius: 5px;
@@ -111,17 +128,9 @@
   }
 
   .home-pack {
-    grid-template-columns: 62px minmax(0, 1fr);
+    grid-template-columns: 62px minmax(0, 1fr) auto;
     gap: 4px 14px;
     padding-block: 21px;
-  }
-
-  .home-pack-cover {
-    grid-row: span 2;
-  }
-
-  .home-pack .text-link {
-    justify-self: start;
   }
 
   .home-pack h2 {

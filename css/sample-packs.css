@@ -24,8 +24,7 @@
   min-width: 0;
 }
 
-.sample-pack-copy .eyebrow,
-.sample-pack-preview-label {
+.sample-pack-copy .eyebrow {
   color: #efb2a4;
 }
 
@@ -33,7 +32,7 @@
   margin-bottom: 12px;
 }
 
-.sample-pack-copy h2 {
+.sample-pack-copy h1 {
   margin-bottom: 14px;
 }
 
@@ -49,9 +48,21 @@
   line-height: 1.4;
 }
 
-.sample-pack-preview-label {
-  font-size: .78rem;
-  font-weight: 600;
+.sample-pack-previews {
+  padding-bottom: clamp(32px, 6vw, 80px);
+}
+
+.sample-pack-previews > p {
+  margin-top: 8px;
+}
+
+.sample-pack-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  margin-top: 18px;
+  padding: 0;
+  list-style: none;
 }
 
 .sample-pack-demo {
@@ -60,7 +71,7 @@
   gap: 12px;
   align-items: center;
   padding-block: 8px;
-  border-bottom: 1px solid #593a3c;
+  border-bottom: 1px solid var(--line);
 }
 
 .sample-pack-demo h3 {
@@ -92,18 +103,75 @@
   color: var(--paper);
 }
 
+.page-directory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding-block: 28px 50px;
+}
+
+.directory-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(16px, 2.4vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #191717;
+}
+
+.directory-card:hover {
+  background: #252022;
+  border-color: #a47068;
+}
+
+.directory-card > span {
+  min-width: 0;
+}
+
+.directory-card strong,
+.directory-card span span {
+  display: block;
+}
+
+.directory-card strong {
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.directory-card span span {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.4;
+}
+
+.directory-card img {
+  width: clamp(54px, 6vw, 88px);
+  height: auto;
+  border-radius: 6px;
+}
+
 @media (max-width: 760px) {
+  .page-directory,
+  .sample-pack-preview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .sample-pack-panel {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .sample-pack-cover {
-    max-width: 420px;
+    max-width: 280px;
     margin-inline: auto;
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 350px) {
   .sample-pack-demo {
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;

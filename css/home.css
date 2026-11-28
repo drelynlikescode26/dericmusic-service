@@ -1,0 +1,130 @@
+.home-hero {
+  background: #e9e0d4;
+  color: #1c1817;
+}
+
+.home-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 76px);
+  padding-block: clamp(40px, 7vw, 100px);
+}
+
+.home-specialty {
+  color: #64352e;
+  font-size: .77rem;
+  font-weight: 600;
+  letter-spacing: .095em;
+}
+
+.home-hero h1 {
+  margin-block: 16px 20px;
+  max-width: none;
+  font-size: clamp(4.25rem, 8.3vw, 8.3rem);
+  letter-spacing: -.07em;
+  line-height: .83;
+}
+
+.home-hero-lead {
+  max-width: 39ch;
+  color: #4a3c37;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 24px;
+}
+
+.home-hero-actions .button {
+  background: #2a1e1d;
+  border-color: #2a1e1d;
+}
+
+.home-hero-actions .button:hover {
+  background: #63352e;
+}
+
+.home-performance {
+  display: block;
+  overflow: hidden;
+  background: #22201f;
+}
+
+.home-performance img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 57% center;
+}
+
+.home-pack {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  gap: 18px 22px;
+  align-items: center;
+  padding-block: 28px;
+}
+
+.home-pack-cover img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.home-pack h2 {
+  font-size: clamp(1.85rem, 3.8vw, 2.7rem);
+}
+
+.home-pack p {
+  margin-top: 5px;
+  font-size: .85rem;
+}
+
+@media (max-width: 760px) {
+  .home-hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 27px;
+    padding-block: 36px 22px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(3.35rem, 10.6vw, 5.25rem);
+    letter-spacing: -.062em;
+    line-height: .91;
+  }
+
+  .home-hero-break {
+    display: none;
+  }
+
+  .home-hero-lead {
+    font-size: .92rem;
+  }
+
+  .home-performance img {
+    aspect-ratio: 16 / 8;
+  }
+
+  .home-pack {
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 4px 14px;
+    padding-block: 21px;
+  }
+
+  .home-pack-cover {
+    grid-row: span 2;
+  }
+
+  .home-pack .text-link {
+    justify-self: start;
+  }
+
+  .home-pack h2 {
+    font-size: 1.7rem;
+  }
+}

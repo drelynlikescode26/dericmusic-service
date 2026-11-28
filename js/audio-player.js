@@ -3,6 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const players = [...document.querySelectorAll('audio')];
   const formatTime = value => Number.isFinite(value) && value >= 0
     ? Math.floor(value / 60) + ':' + String(Math.floor(value % 60)).padStart(2, '0') : '--:--';
+  const trackList = document.querySelector('.sample-pack-preview-grid');
+  const tracks = [];
   players.forEach((audio, index) => {
     const title = audio.getAttribute('aria-label')?.replace(/^Listen to /, '') || 'track';
     const player = document.createElement('div');
@@ -85,7 +87,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (audio.error) audio.load();
         await audio.play();
         status.textContent = '';
-      } catch (_) { showError(); }
+      } catch (error) {
+        if (error.name === 'AbortError') status.textContent = '';
+        else showError();
+      }
       finally { pending = false; button.disabled = false; update(); }
     });
     seek.addEventListener('input', () => {
@@ -102,5 +107,97 @@ document.addEventListener('DOMContentLoaded', () => {
     audio.controls = false;
     audio.hidden = true;
     update();
+    if (trackList?.contains(audio)) tracks.push({ audio, button, player, title, row: audio.parentElement });
+  });
+
+  if (!tracks.length) return;
+
+  const dock = document.createElement('section');
+  dock.className = 'pack-dock';
+  dock.setAttribute('aria-label', 'Sample pack preview player');
+  dock.hidden = true;
+  dock.innerHTML = `
+    <div class="pack-dock-inner wrap">
+      <div class="pack-dock-track">
+        <img src="assets/sample-packs/late-night-situations/cover.jpg" alt="" width="48" height="48">
+        <div><p class="pack-dock-name" aria-live="polite"></p><p class="pack-dock-meta"></p></div>
+      </div>
+      <div class="pack-dock-controls"></div>
+      <button type="button" class="pack-dock-close" aria-label="Close preview player">×</button>
+    </div>`;
+  document.body.append(dock);
+  const dockName = dock.querySelector('.pack-dock-name');
+  const dockMeta = dock.querySelector('.pack-dock-meta');
+  const dockControls = dock.querySelector('.pack-dock-controls');
+  let activeTrack;
+
+  function selectTrack(track) {
+    if (activeTrack === track) return;
+    if (activeTrack) {
+      activeTrack.audio.pause();
+      activeTrack.row.classList.remove('is-selected');
+      activeTrack.player.hidden = true;
+      activeTrack.audio.after(activeTrack.player);
+    }
+    activeTrack = track;
+    track.row.classList.add('is-selected');
+    dockName.textContent = track.title;
+    dockMeta.textContent = track.metadata;
+    dockControls.append(track.player);
+    track.player.hidden = false;
+    dock.hidden = false;
+    document.body.classList.add('has-pack-player');
+  }
+
+  tracks.forEach(track => {
+    const trigger = document.createElement('button');
+    trigger.className = 'pack-track-trigger';
+    trigger.type = 'button';
+    trigger.innerHTML = `<span class="pack-track-icon" aria-hidden="true"><img class="play-icon" src="assets/icons/play-fill.svg" alt="" width="18" height="18"><img class="pause-icon" src="assets/icons/pause-fill.svg" alt="" width="18" height="18" hidden></span>`;
+    const details = track.row.querySelector('div');
+    const label = document.createElement('span');
+    label.className = 'pack-track-label';
+    const name = document.createElement('span');
+    name.className = 'pack-track-name';
+    name.textContent = track.title;
+    const metadata = document.createElement('span');
+    metadata.className = 'pack-track-meta';
+    metadata.textContent = details.querySelector('p').textContent;
+    track.metadata = metadata.textContent;
+    label.append(name, metadata);
+    const length = document.createElement('span');
+    length.className = 'pack-track-length';
+    length.textContent = '0:' + track.audio.dataset.previewSeconds;
+    length.setAttribute('aria-hidden', 'true');
+    trigger.append(label, length);
+    details.replaceWith(trigger);
+    track.trigger = trigger;
+    track.player.hidden = true;
+    function updateTrigger() {
+      const playing = !track.audio.paused && !track.audio.ended;
+      trigger.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + track.title);
+      trigger.setAttribute('aria-pressed', String(playing));
+      trigger.querySelector('.pause-icon').hidden = !playing;
+      trigger.querySelector('.play-icon').hidden = playing;
+    }
+    for (const event of ['play', 'pause', 'ended']) track.audio.addEventListener(event, updateTrigger);
+    updateTrigger();
+    trigger.addEventListener('click', () => {
+      selectTrack(track);
+      track.button.click();
+    });
+  });
+
+  dock.querySelector('.pack-dock-close').addEventListener('click', () => {
+    if (!activeTrack) return;
+    const track = activeTrack;
+    track.audio.pause();
+    track.row.classList.remove('is-selected');
+    track.player.hidden = true;
+    track.audio.after(track.player);
+    activeTrack = undefined;
+    dock.hidden = true;
+    document.body.classList.remove('has-pack-player');
+    track.trigger.focus({ preventScroll: true });
   });
 });

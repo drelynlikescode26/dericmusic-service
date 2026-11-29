@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const key = packageChoice?.value || '';
     const choice = Object.hasOwn(packages, key) ? packages[key] : null;
     const service = form.querySelector('[name="service"]:checked')?.value;
-    return choice?.service === service ? { key, ...choice } : null;
+    return choice && choice.service === service ? { key, ...choice } : null;
   }
   function updatePackageSummary() {
     if (!packageSummary) return;

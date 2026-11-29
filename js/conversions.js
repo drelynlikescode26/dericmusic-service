@@ -77,10 +77,10 @@ document.addEventListener('DOMContentLoaded', () => {
   start();
   window.addEventListener('deric:inquiry-sent', event => {
     const {service, packageKey, inquiryId} = event.detail || {};
-    if (!available || !consent || !['writing','vocals','custom','unsure'].includes(service) || !/^lead-[a-zA-Z0-9-]{8,80}$/.test(inquiryId || '') || counted.has(inquiryId)) return;
+    if (!available || !consent || !['writing','vocals','engineering','custom','unsure'].includes(service) || !/^lead-[a-zA-Z0-9-]{8,80}$/.test(inquiryId || '') || counted.has(inquiryId)) return;
     counted.add(inquiryId);
     start();
-    const packageServices = {'custom-hook':'writing','full-songwriting':'writing','full-record':'vocals','feature':'vocals'};
+    const packageServices = {'custom-hook':'writing','full-songwriting':'writing','full-record':'vocals','feature':'vocals','vocal-mix':'engineering','vocal-edit':'engineering'};
     const matchedPackage = Object.hasOwn(packageServices, packageKey || '') && packageServices[packageKey] === service ? packageKey : '';
     const googleDetails = {service_category:service,lead_source:'website_inquiry'};
     const metaDetails = {content_category:service};

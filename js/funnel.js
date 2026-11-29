@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     form.action = endpoint;
   }
   // Extend this list only when a future service is ready to accept inquiries.
-  const serviceKeys = ['writing', 'vocals', 'custom', 'unsure'];
+  const serviceKeys = ['writing', 'vocals', 'engineering', 'custom', 'unsure'];
   const preferred = query.get('need');
   if (serviceKeys.includes(preferred)) form.querySelector('input[value="' + preferred + '"]').checked = true;
 
@@ -84,7 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
     'custom-hook': { name: 'Custom Hook', service: 'writing' },
     'full-songwriting': { name: 'Full Songwriting', service: 'writing' },
     'full-record': { name: 'Full Record', service: 'vocals' },
-    'feature': { name: 'Feature / Custom Verse', service: 'vocals' }
+    'feature': { name: 'Feature / Custom Verse', service: 'vocals' },
+    'vocal-mix': { name: 'Vocal Mixing', service: 'engineering' },
+    'vocal-edit': { name: 'Editing & Tuning', service: 'engineering' }
   };
   const packageField = document.getElementById('package-field');
   const packageChoice = document.getElementById('package-choice');

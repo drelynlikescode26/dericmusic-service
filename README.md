@@ -2,7 +2,7 @@
 
 Static site for service.dericmusic.com. GitHub Pages publishes the main branch.
 
-The funnel is homepage → music/client proof → service inquiry → agree project details → Stripe booking. Existing prices and four checkout URLs are preserved. Direct checkout remains in an expandable booking section for people who already agreed on a project.
+The homepage is a short introduction. The menu leads to service pages and the sample pack. Standard service packages link directly to Stripe. Custom work uses the project inquiry form. After payment, buyers email their Stripe receipt and project materials to contact@dericmusic.com.
 
 ## Lead delivery
 
@@ -14,7 +14,7 @@ After confirmed acceptance, visitors see the same inquiry reference included in 
 
 ## Booking scope
 
-The service cards, FAQ, and inquiry flow explain that the work, file formats, revision allowance, price, delivery date, and applicable release terms are agreed before payment. The vague “Revisions included” label was removed. Known service descriptions and prices remain in place; file formats, separate-track delivery, revision limits, and a reply-time promise are not invented. The owner's SoundBetter profile currently lists up to two free revisions, but this has not been assumed to apply to all direct bookings. Standard delivery timing is separate from first-reply timing.
+Seven standard packages use direct Stripe links. Lead Vocal Mix is $45 for up to four vocal tracks, Stacked Vocal Mix is $80 for up to nine, and Vocal Mix & Master is $125 for up to fifteen. Each is for one song up to four minutes over a stereo beat. All three include a stereo WAV mix, and the master tier adds a separate mastered WAV. Engineering checkout confirmations include instructions for sending files. Custom scopes, editing, tuning, and publishing buyouts use the inquiry form. Credits, splits, and release terms are confirmed before recording starts.
 
 ## Campaign attribution and conversions
 

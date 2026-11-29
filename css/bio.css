@@ -1,88 +1,3 @@
-.home-fiverr {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  margin-top: 6px;
-  color: #3d302c;
-  font-size: .84rem;
-  text-underline-offset: 3px;
-}
-.home-services {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  column-gap: clamp(27px, 7vw, 100px);
-  row-gap: 14px;
-  padding-block: clamp(30px, 5vw, 56px);
-  align-items: start;
-}
-.home-services h2, .marketplace-proof h2 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
-  margin: 0 0 8px;
-}
-.home-services-heading p, .marketplace-heading p {
-  color: var(--muted);
-  font-size: .92rem;
-}
-.home-service-list {
-  grid-row: span 2;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-block-start: 1px solid var(--line);
-}
-.home-service-list li {
-  border-block-end: 1px solid var(--line);
-}
-.home-service-list a, .marketplace-featured {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  color: var(--paper);
-  text-decoration: none;
-}
-.home-service-list a {
-  padding: 11px 1px;
-}
-.home-service-list strong, .marketplace-featured strong {
-  display: block;
-  font-size: 1rem;
-  line-height: 1.35;
-}
-.home-service-list small, .marketplace-featured small {
-  display: block;
-  margin-top: 3px;
-  color: var(--muted);
-  font-size: .79rem;
-}
-.home-service-list a:hover strong, .marketplace-featured:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.home-service-list a > span:last-child {
-  color: #d6ad90;
-}
-.home-services-links, .marketplace-links {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 18px;
-}
-.home-services-links a, .marketplace-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--paper);
-  font-size: .84rem;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.home-services-links a:hover, .marketplace-links a:hover {
-  color: #f1c9aa;
-}
-.home-pack-section {
-  border-block: 1px solid var(--line);
-}
 .marketplace-proof {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -93,36 +8,47 @@
   background: #201a17;
   border-block-start: 2px solid #95694e;
 }
+.marketplace-heading p { color: var(--muted); font-size: .92rem; }
 .marketplace-proof h2 {
+  margin: 0 0 8px;
   font-size: clamp(1.9rem, 3.5vw, 2.8rem);
 }
 .marketplace-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  text-decoration: none;
   align-self: start;
   padding: 12px 14px;
   background: #e9e0d4;
   color: #281e19;
 }
 .marketplace-featured small {
+  display: block;
+  margin-top: 3px;
+  font-size: .79rem;
   color: #645044;
 }
 .marketplace-links {
   grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
 }
+.marketplace-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .84rem; text-decoration: underline; text-underline-offset: 4px; }
 .earlier-order {
   font-size: .88rem;
   color: var(--muted);
   margin-top: 9px;
 }
 @media (max-width: 740px) {
-  .home-services, .marketplace-proof {
+  .marketplace-proof {
     grid-template-columns: minmax(0, 1fr);
   }
-  .home-service-list, .marketplace-links {
+  .marketplace-links {
     grid-row: auto;
     grid-column: auto;
-  }
-  .home-services {
-    row-gap: 10px;
   }
   .marketplace-proof {
     row-gap: 10px;
@@ -130,4 +56,47 @@
   .marketplace-links {
     column-gap: 16px;
   }
+}
+
+.profile-badges {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 1px 12px;
+}
+.profile-badges a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .75rem;
+}
+.profile-badges img {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  border-radius: 3px;
+}
+.service-grid.mixing-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.mixing-grid .service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.mixing-grid h2 {
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  line-height: 1.14;
+}
+.mixing-grid .service-price {
+  margin-block: 8px;
+  font-size: 1.4rem;
+}
+.mixing-grid .button {
+  margin-top: auto;
+}
+@media (max-width: 850px) {
+  .service-grid.mixing-grid { grid-template-columns: minmax(0, 1fr); }
 }

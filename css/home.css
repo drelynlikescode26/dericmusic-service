@@ -5,31 +5,32 @@
 
 .home-hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 380px);
   align-items: center;
   gap: clamp(24px, 5vw, 76px);
   padding-block: clamp(30px, 5vw, 72px);
 }
 
-.home-specialty {
-  color: #64352e;
-  font-size: .77rem;
-  font-weight: 600;
-  letter-spacing: .095em;
-}
-
 .home-hero h1 {
-  margin-block: 0 20px;
-  max-width: none;
-  font-size: clamp(4.25rem, 8.3vw, 8.3rem);
-  letter-spacing: -.07em;
-  line-height: .83;
+  margin: 0 0 13px;
+  font-size: clamp(3.65rem, 6.7vw, 6.75rem);
+  letter-spacing: -.065em;
+  line-height: .91;
 }
 
-.home-hero-lead {
-  max-width: 43ch;
-  color: #4a3c37;
+.home-profile-role {
+  margin: 0 0 16px;
+  color: #64352e;
+  font-size: 1rem;
+  font-weight: 600;
 }
+
+.home-profile-bio {
+  display: grid;
+  gap: 12px;
+  max-width: 54ch;
+}
+.home-profile-bio p { color: #4a3c37; }
 
 .home-hero-actions {
   display: flex;
@@ -48,46 +49,18 @@
   background: #63352e;
 }
 
-.home-performance {
+.home-portrait {
   display: block;
   overflow: hidden;
-  background: #22201f;
+  background: #c9b8a3;
 }
-
-.home-performance img {
+.home-portrait img {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 57% center;
-}
-
-@media (max-width: 760px) {
-  .home-hero-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 27px;
-    padding-block: 36px 22px;
-  }
-
-  .home-hero h1 {
-    font-size: clamp(3.35rem, 10.6vw, 5.25rem);
-    letter-spacing: -.062em;
-    line-height: .91;
-  }
-
-  .home-hero-break {
-    display: none;
-  }
-
-  .home-hero-lead {
-    font-size: .92rem;
-  }
-
-  .home-performance img {
-    aspect-ratio: 16 / 8;
-  }
-
-
+  object-position: center 28%;
 }
 
 .home-hero-actions .home-packs-button {
@@ -98,11 +71,17 @@
   background: #d8c9bb;
 }
 @media (max-width: 760px) {
-  .home-hero-layout { gap: 19px; padding-block: 22px 25px; }
-  .home-performance { order: -1; }
-  .home-performance img { aspect-ratio: 2.3 / 1; }
-  .home-hero h1 { margin-bottom: 12px; }
-  .home-hero-actions { margin-top: 15px; }
+  .home-hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 21px;
+    padding-block: 22px 28px;
+  }
+  .home-portrait { order: -1; }
+  .home-portrait img { aspect-ratio: 4 / 3; object-position: center 22%; }
+  .home-hero h1 { font-size: clamp(3.35rem, 10.6vw, 5.25rem); }
+  .home-profile-role { font-size: .92rem; }
+  .home-profile-bio { font-size: .93rem; }
+  .home-hero-actions { margin-top: 20px; }
 }
 
 @media (min-width: 901px) {

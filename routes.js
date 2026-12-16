@@ -58,4 +58,12 @@
     if (id && !location.hash) move(id,true,false);
   });
   restore();
+  // Settle deep links after the font and record sleeve have their final sizes.
+  const initial = idFor(location.pathname);
+  if (initial && initial !== 'top') {
+    const startY = scrollY;
+    window.addEventListener('load',()=>{
+      if (idFor(location.pathname)===initial && Math.abs(scrollY-startY)<4) move(initial,true,false);
+    },{once:true});
+  }
 })();

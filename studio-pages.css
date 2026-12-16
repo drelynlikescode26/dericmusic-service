@@ -72,3 +72,11 @@ footer.studio-footer{display:grid;grid-template-columns:auto 1fr;gap:24px 5%;bor
   .footer-meta small{width:100%}
   .credit small{width:100%;margin-top:-4px}
 }
+
+#files-link{margin-top:20px;color:var(--sun)}
+.tracking-dialog h2{font-size:32px;line-height:1.04;letter-spacing:-.05em}
+.tracking-dialog p{font-size:16px;margin:16px 0}
+.tracking-dialog a{text-decoration:underline}
+.tracking-dialog .form-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tracking-dialog button{flex:1 1 146px;padding:12px 8px;color:var(--paper);background:var(--ink);font-size:15px;font-weight:700;border-radius:24px}
+.tracking-dialog button:hover{background:var(--sun)}

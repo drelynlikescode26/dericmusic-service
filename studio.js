@@ -167,6 +167,7 @@ for(const [id,name,terms,tiers] of groups){
  const row=document.createElement('div');row.className='tier';row.innerHTML='<h3>'+title+'</h3><p>'+desc+'</p><button class="pill">Book · $'+price+'</button>';
  one('button',row).dataset.package=packageKeys[price];
  one('button',row).onclick=()=>{
+ one('#files-link').href='/intake?package='+packageKeys[price];
  const ask=one('#ask');ask.hidden=false;
  ask.href='/project?package='+packageKeys[price]+(compact?'&layout=compact':'');
  one('h3',dialog).textContent=title+' · $'+price;one('p',dialog).textContent=desc+' '+terms;one('a',dialog).href=link;one('a',dialog).dataset.package=packageKeys[price];dialog.showModal()};

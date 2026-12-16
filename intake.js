@@ -7,6 +7,10 @@
  if([...choice.options].some(option=>option.value===key))choice.value=key;
  function instructions(){
    const group=choice.selectedOptions[0].dataset.group;
+   if(choice.value==='custom-hook'){
+     document.querySelector('#instructions').textContent='Share your beat and references. In the notes, include your concept, deadline and how you plan to use the hook. I’ll confirm the scope before I start.';
+     return;
+   }
    document.querySelector('#instructions').textContent=({
     writing:'Share your beat and any melody or voice memo you have. Tell me what the song is about.',
     vocals:'Share the beat or demo. Include the key, BPM and where my part should start if you know them.',

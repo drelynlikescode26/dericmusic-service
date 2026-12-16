@@ -1,0 +1,48 @@
+.skip-link{position:absolute;top:0;left:1rem;z-index:10;background:var(--ink);padding:14px;transform:translateY(-110%)}
+.skip-link:focus{transform:none}
+.privacy-page .letter figure img{height:auto}
+.privacy-page .letter h1 em{padding-right:0}
+.privacy-page h1 svg{width:76%;left:12%;bottom:-.3em}
+.privacy-page .letter p{margin-top:clamp(42px,5vw,84px)}
+.privacy-page .paper{padding-block:clamp(20px,2.4vw,46px)}
+.paper details{border-top:1px solid #c9bdb3}
+.paper details:first-child{border-top:0}
+.paper details:last-of-type{border-bottom:1px solid #c9bdb3}
+.paper summary{justify-content:flex-start;gap:14px;font-size:clamp(24px,2.15vw,38px);line-height:1.1;letter-spacing:-.05em;padding-block:22px}
+.paper summary span{margin:0;color:var(--sun);font:700 14px/1.2 'Courier New',monospace;letter-spacing:0}
+.paper summary:after{margin-left:auto;flex:none;font-size:1.1em;color:var(--sun)}
+.paper summary:hover,.paper details[open] summary{color:var(--sun)}
+.policy-copy{padding:0 0 26px 31px;max-width:66ch;overflow-wrap:anywhere}
+.policy-copy p{font-size:clamp(16px,1.15vw,20px);line-height:1.55;letter-spacing:-.012em}
+.policy-copy p+p{margin-top:14px}
+.policy-copy a,.contact{color:var(--sun);font-weight:750}
+.privacy-page .paper .contact{margin:24px 0 4px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.privacy-page footer{flex-wrap:wrap;gap:20px}
+.privacy-page footer small{font-size:13px;font-weight:500}
+.tracking-dialog p{margin:18px 0}
+.tracking-dialog a,.privacy-page footer button{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){
+  .privacy-page .letter h1{font-size:min(14vw,99px)}
+  .privacy-page .letter p{margin-top:clamp(32px,5vw,43px);max-width:26em}
+  .privacy-page .letter figure{width:36%;top:4%}
+  .privacy-page .paper{padding-block:12px 26px}
+  .paper summary{font-size:clamp(19px,4.8vw,28px);gap:10px;padding-block:19px}
+  .paper summary span{font-size:13px}
+  .policy-copy{padding-left:0}
+  .privacy-page footer small{width:100%}
+}
+@media(max-width:420px){
+  .privacy-page .letter p{font-size:16px}
+  .paper summary{gap:7px;letter-spacing:-.04em}
+}
+@media print{
+  .privacy-page header,.privacy-page footer,.letter figure,.skip-link{display:none}
+  .privacy-page,.privacy-page .paper{background:white;color:black;box-shadow:none}
+  .privacy-page .request{display:block;width:100%;padding:0}
+  .privacy-page .letter{position:static;width:100%}
+  .privacy-page h1{font-size:36px}
+  .privacy-page .paper{padding:0}
+  .paper details::details-content{content-visibility:visible;display:block}
+  .paper summary:after{display:none}
+  .paper summary{break-after:avoid}
+}

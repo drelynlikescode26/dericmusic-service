@@ -1,6 +1,7 @@
 // GitHub Pages serves /pack from pack.html. Regenerate after source page edits.
 const fs = require('node:fs');
 const routes = {
+  compare: ['Hear the difference', 'Switch between the rough and final mix of the same vocal take.', 'mix-motion.jpg'],
   pack: ['Late Night Situations, Vol. 1', 'Preview the vocal pack by Deric and Ziya. Hear all nine samples and ask about the vocal-only edition.', 'late-night.jpg'],
   sessions: ['Studio sessions', 'Hear a beat turn into a hook, vocals stack up and a rough mix become a final record.'],
   rates: ['Studio rates', 'Compare Deric’s songwriting, vocals and mixing packages.'],

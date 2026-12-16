@@ -7,7 +7,7 @@
   }
   const studio = document.querySelector('main#top');
   const paths = studio
-    ? {top:'/',sessions:'/sessions',rates:'/rates',pack:'/pack',writing:'/writing',vocals:'/vocals',mixing:'/mixing'}
+    ? {top:'/',sessions:'/sessions',compare:'/compare',rates:'/rates',pack:'/pack',writing:'/writing',vocals:'/vocals',mixing:'/mixing'}
     : {};
   const pathFor = id => Object.hasOwn(paths,id) ? paths[id] : null;
   const idFor = path => Object.keys(paths).find(id => paths[id] === path);

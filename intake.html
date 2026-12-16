@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#b4091c">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Send project files — Deric Music</title>
+<meta name="description" content="Already booked? Send me your files and notes here. I’ll check your Stripe payment before I start.">
+<link rel="canonical" href="https://service.dericmusic.com/intake">
+<meta property="og:title" content="Send project files — Deric Music">
+<meta property="og:description" content="Already booked? Send me your files and notes here. I’ll check your Stripe payment before I start.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://service.dericmusic.com/intake">
+<meta property="og:image" content="https://service.dericmusic.com/assets/images/portraits/smiling-900.webp">
+<link rel="icon" href="assets/deric-music.png"><link rel="preload" href="assets/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="studio.css"><script defer src="base.js"></script><script defer src="js/inquiry-config.js"></script><script defer src="intake.js"></script><link rel="stylesheet" href="project.css"><link rel="stylesheet" href="privacy.css">
+<script defer src="/routes.js?v=studio3"></script><link rel="stylesheet" href="studio-pages.css"></head>
+<body class="project-page privacy-page inside page-faq page-intake">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="shell">
+<a href="/" class="brand"><img src="assets/deric-music.png" alt="Deric Music"></a>
+<nav id="nav"><a href="/sessions">Studio sessions</a><a href="/rates">Services & rates</a><a href="/pack">Vocal pack</a></nav>
+
+<a href="/project" class="pill start">Start a project</a>
+<button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button>
+</header>
+<main class="request shell" id="main">
+  <div class="letter">
+    <h1>Send<br><em>files.<svg viewBox="0 0 360 40" fill="none" aria-hidden="true"><path d="M5 32 Q142 2 351 9 Q232 9 107 34 Q210 20 298 23" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h1>
+    <p>Already booked? Send me your files and notes here. I’ll check your Stripe payment before I start.</p>
+    <figure><img src="assets/images/portraits/smiling-900.webp" alt="Deric in a black Nike beanie"><figcaption>Deric <svg viewBox="0 0 70 50" aria-hidden="true"><path d="M31 46C-19 6 14-11 31 19C54-10 84 6 25 46" fill="none" stroke="currentColor" stroke-width="4"/></svg></figcaption></figure>
+  </div>
+  <div class="paper">
+    <p id="delivery-help">Email your checkout email, package, file link and notes to <a href="mailto:contact@dericmusic.com">contact@dericmusic.com</a> if the form is unavailable.</p>
+    <form id="delivery" class="project-form" method="post" hidden>
+      <h2>Project details</h2>
+      <div class="honeypot" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <label class="field"><span>What did you book?</span><select name="package" required>
+        <option value="">Select your package</option>
+        <option value="custom-hook" data-group="writing">Custom Hook</option>
+        <option value="full-songwriting" data-group="writing">Full Songwriting</option>
+        <option value="feature" data-group="vocals">Feature / Custom Verse</option>
+        <option value="full-record" data-group="vocals">Full Record</option>
+        <option value="lead-mix" data-group="mixing">Lead Vocal Mix</option>
+        <option value="stacked-mix" data-group="mixing">Stacked Vocal Mix</option>
+        <option value="mix-master" data-group="mixing">Vocal Mix &amp; Master</option>
+      </select><small id="instructions" aria-live="polite"></small></label>
+      <div class="field-row">
+        <label class="field"><span>Your name</span><input name="name" autocomplete="name" required maxlength="100"></label>
+        <label class="field"><span>Email used at checkout</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <label class="field"><span>Project folder link</span><input name="files" type="url" placeholder="https://" autocomplete="off" required maxlength="2048">
+        <small>Use Drive, Dropbox or another secure link. Give contact@dericmusic.com access to download the files.</small></label>
+      <label class="field"><span>Creative direction</span><textarea name="direction" rows="4" maxlength="4000" required placeholder="Song title, sound, references and anything I should know…"></textarea></label>
+      <p class="form-note">I’ll match your email and package with Stripe. Leave out card numbers and passwords. Formspree sends your details to my inbox. <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>
+      <div class="form-actions"><button class="button" type="submit">Send project files</button></div>
+      <div id="delivery-status" class="form-status" role="status" tabindex="-1"></div>
+    </form>
+    <div id="delivery-done" class="success" tabindex="-1" hidden>
+      <h2>Project details sent.</h2>
+      <p>I’ll check your payment and file access, then follow up by email. Turnaround starts once I have both.</p>
+      <p>Save this reference for follow-up<br><strong id="brief-reference"></strong></p>
+      <a href="/" class="button">Back to the studio</a>
+    </div>
+  </div>
+</main>
+<footer class="shell studio-footer">
+  <a href="/" class="brand" aria-label="Deric Music home"><img src="assets/deric-music.png" alt="Deric Music"></a>
+  <div class="footer-links">
+    <a href="/services">Services</a><a href="/work">Hear my work</a><a href="/reviews">Reviews</a>
+    <a href="/how-it-works">How it works</a><a href="/faq">FAQ</a><a href="/privacy">Privacy</a>
+  </div>
+  <div class="footer-meta">
+    <a href="mailto:contact@dericmusic.com">contact@dericmusic.com</a>
+    <a href="https://instagram.com/envyderic" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://epk.dericmusic.com/">Artist EPK</a>
+    <small>© 2026 Deric Music. All rights reserved.</small>
+  </div>
+</footer>
+</body></html>

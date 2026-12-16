@@ -10,8 +10,8 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://service.dericmusic.com/mixing">
 <meta property="og:image" content="https://service.dericmusic.com/assets/mix-motion.jpg">
 <link rel="icon" href="assets/deric-music.png"><link rel="preload" href="assets/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="studio.css"><script defer src="base.js"></script><script defer src="studio.js?v=paths1"></script><script defer src="project.js?v=paths1"></script><link rel="stylesheet" href="sessions.css">
-<script defer src="js/tracking-config.js"></script><script defer src="js/conversions.js"></script><script defer src="/routes.js"></script><link rel="stylesheet" href="studio-pages.css"></head>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="studio.css"><script defer src="base.js"></script><script defer src="studio.js?v=studio3"></script><script defer src="project.js?v=paths1"></script><link rel="stylesheet" href="sessions.css">
+<script defer src="js/tracking-config.js"></script><script defer src="js/conversions.js?v=studio3"></script><script defer src="/routes.js?v=studio3"></script><link rel="stylesheet" href="studio-pages.css"><link rel="stylesheet" href="compare.css"><script defer src="compare.js"></script></head>
 <body>
 <header class="shell">
 <a href="/" class="brand"><img src="assets/deric-music.png" alt="Deric Music"></a>
@@ -51,6 +51,25 @@
 <div class="cuts" aria-label="Jump to a section"></div></div>
 <div class="queue" aria-label="Choose a session"></div>
 </div></div></section>
+<section id="compare" aria-labelledby="compare-title">
+<div class="shell">
+  <div><h2 id="compare-title">Hear the<br><em>difference.</em></h2>
+    <p>Press play and switch mixes as the take loops. Listen for the vocal sitting over the beat.</p>
+    <a class="line" href="/mixing">Mixing from $45 <i class="up" aria-hidden="true"></i></a>
+  </div>
+  <div>
+    <div class="ab-label"><span>Mix comparison</span><output aria-live="off">0:00 / 0:08</output></div>
+    <div class="ab-strip"><button class="play ab-play" aria-label="Play mix comparison"></button>
+      <div class="ab-scrub"><div class="ab-wave"></div><input type="range" min="0" max="1000" value="0" aria-label="Comparison position"></div>
+    </div>
+    <div class="ab-choices" role="group" aria-label="Choose a mix">
+      <button data-mix="assets/audio/studio-rough.mp3" aria-pressed="true">Rough mix</button>
+      <button data-mix="assets/audio/studio-final.mp3" aria-pressed="false">Final mix</button>
+    </div>
+    <p class="ab-note" role="status" hidden>Try the individual clips instead. <a href="assets/audio/studio-rough.mp3">Rough mix</a> · <a href="assets/audio/studio-final.mp3">Final mix</a></p>
+    <noscript><audio controls preload="none" src="assets/audio/studio-rough.mp3"></audio><audio controls preload="none" src="assets/audio/studio-final.mp3"></audio></noscript>
+  </div>
+</div></section>
 <section class="rates shell" id="rates"><div class="ratelead"><h2>Studio rates.</h2><p>Prices in USD, per song. Need a different setup? <a class="line" href="/project">Tell me about your track</a></p></div>
 <div id="packages"></div>
 <aside><span>★★★★★</span><q>He understood exactly what I was looking for and incorporated all of my requests perfectly.</q><a class="line" href="/reviews">Songwriting client on Fiverr <i class="up"></i></a></aside>

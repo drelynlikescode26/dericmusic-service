@@ -8,11 +8,11 @@ Edit `index.html` for studio sections and `faq.html` for the standalone FAQ. Run
 `node build-routes.cjs` after changing the homepage and commit the generated HTML
 alongside it. Run `node build-routes.cjs --check` to check for stale copies and
 verify the studio styles, footer, FAQ and privacy links on every public page.
-GitHub Pages serves these files at /pack, /rates, /sessions, /writing, /vocals,
+GitHub Pages serves these files at /compare, /pack, /rates, /sessions, /writing, /vocals,
 /mixing. The script `routes.js` handles in-page navigation and older
 bookmarks with fragments.
 
-The homepage is a short introduction. The menu leads to service pages and the sample pack. Standard service packages link directly to Stripe. Custom work uses the project inquiry form. After payment, buyers email their Stripe receipt and project materials to contact@dericmusic.com.
+The homepage is a short introduction. The menu leads to service pages and the sample pack. Standard service packages link directly to Stripe. Custom work uses the project inquiry form. After Stripe checkout, send buyers to /intake?package=KEY using the matching option value in intake.html. The form collects a shared folder link and project notes via the existing Formspree endpoint. Match checkout email, package and payment status in Stripe before work. A submitted brief or visit is never proof of payment. Intake excludes analytics.
 
 ## Lead delivery
 
@@ -36,7 +36,7 @@ Standard UTM fields are carried between pages in session storage and included in
 
 `js/tracking-config.js` accepts a public GA4 measurement ID and/or Meta Pixel ID. Both are currently blank, so no Google or Meta measurement tag is active. Once IDs are connected, tags run only on service.dericmusic.com after the visitor allows measurement. GPC and Do Not Track disable these optional tags. Conversion events exclude contact/project text and use only allowlisted service/package values. GA4 uses generate_lead with service_category and optional service_package; Meta uses Lead with an inquiry reference as event ID and optional content_name. Events fire only after Formspree confirms acceptance. No purchase event or revenue value is fabricated.
 
-To finish account reporting, connect the correct ID, verify a real event in the provider dashboard, mark generate_lead as a GA4 key event or Lead as the intended Meta conversion, and connect it to the relevant ads account. Update privacy.html when tags are activated. Account ID and dashboard access are still needed.
+Events include audio_play, mix_switch, package_select, checkout_click and generate_lead. To finish account reporting, connect the correct ID, verify a real event in the provider dashboard, mark generate_lead as a GA4 key event or Lead as the intended Meta conversion, and connect it to the relevant ads account. Update privacy.html when tags are activated. Account ID and dashboard access are still needed.
 
 ## Mobile and validation
 

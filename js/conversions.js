@@ -6,6 +6,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const ga4Id = /^G-[A-Z0-9]+$/.test(config.ga4Id || '') ? config.ga4Id : '';
   const pixelId = /^\d{6,25}$/.test(config.metaPixelId || '') ? config.metaPixelId : '';
   const available = onProduction && Boolean(ga4Id || pixelId);
+  const packageServices = {
+    'custom-hook':'writing','full-songwriting':'writing','full-record':'vocals','feature':'vocals',
+    'lead-mix':'engineering','stacked-mix':'engineering','mix-master':'engineering',
+    'vocal-mix':'engineering','vocal-edit':'engineering'
+  };
+  const pageInfo = () => ({
+    page_location:location.origin + location.pathname,
+    page_referrer:document.referrer ? new URL(document.referrer).origin : '',
+    page_title:document.title
+  });
   const preferenceKey = 'deric-measurement-v1';
   const protectedBrowser = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
   let consent = false;
@@ -21,8 +31,8 @@ document.addEventListener('DOMContentLoaded', () => {
       window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
       window.gtag('consent', 'default', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
       window.gtag('js', new Date());
-      window.gtag('config', ga4Id, {send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
-      window.gtag('event', 'page_view', {page_location:location.origin + location.pathname,page_referrer:document.referrer ? new URL(document.referrer).origin : '',page_title:document.title});
+      window.gtag('config', ga4Id, {...pageInfo(),send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+      window.gtag('event', 'page_view', pageInfo());
       const tag = document.createElement('script');
       tag.async = true; tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
       document.head.append(tag);
@@ -75,17 +85,45 @@ document.addEventListener('DOMContentLoaded', () => {
   try { saved = localStorage.getItem(preferenceKey) !== null; } catch (_) {}
   if (available && !saved && !protectedBrowser) openPreferences();
   start();
+  function measure(event,fields) {
+    if (!available || !consent || !started) return;
+    if (ga4Id) window.gtag('event',event,{...pageInfo(),...fields});
+    if (pixelId) window.fbq('trackCustom',event,fields);
+  }
+  if (typeof player !== 'undefined') player.addEventListener('playing',()=>{
+    // Count a playback once until the source changes or the track finishes.
+    if (played) return;
+    played=true;
+    const track=decodeURIComponent(new URL(player.currentSrc).pathname.split('/').pop())
+      .replace(/\.mp3$/i,'').replace(/[^a-z0-9]+/gi,'_').toLowerCase().slice(0,64);
+    measure('audio_play',{clip:track});
+  });
+  let played=false;
+  if (typeof player !== 'undefined') {
+    for (const event of ['loadstart','ended']) player.addEventListener(event,()=>{played=false});
+  }
+  window.addEventListener('studio:compare',({detail})=>{
+    if (detail==='play') measure('audio_play',{clip:'mix_comparison'});
+    if (detail==='rough'|| detail==='final') measure('mix_switch',{mix_version:detail});
+  });
+  document.addEventListener('click',event=>{
+    const el=event.target.closest('[data-package]');
+    if (!el || !Object.hasOwn(packageServices,el.dataset.package)) return;
+    const fields={service_category:packageServices[el.dataset.package],service_package:el.dataset.package};
+    if (el.matches('button')) measure('package_select',fields);
+    if (el.matches('a') && ['https://book.stripe.com','https://buy.stripe.com'].includes(el.origin))
+      measure('checkout_click',fields);
+  });
   window.addEventListener('deric:inquiry-sent', event => {
     const {service, packageKey, inquiryId} = event.detail || {};
     if (!available || !consent || !['writing','vocals','engineering','custom','unsure'].includes(service) || !/^lead-[a-zA-Z0-9-]{8,80}$/.test(inquiryId || '') || counted.has(inquiryId)) return;
     counted.add(inquiryId);
     start();
-    const packageServices = {'custom-hook':'writing','full-songwriting':'writing','full-record':'vocals','feature':'vocals','vocal-mix':'engineering','vocal-edit':'engineering'};
     const matchedPackage = Object.hasOwn(packageServices, packageKey || '') && packageServices[packageKey] === service ? packageKey : '';
     const googleDetails = {service_category:service,lead_source:'website_inquiry'};
     const metaDetails = {content_category:service};
     if (matchedPackage) { googleDetails.service_package = matchedPackage; metaDetails.content_name = matchedPackage; }
-    if (ga4Id) window.gtag('event', 'generate_lead', googleDetails);
+    if (ga4Id) window.gtag('event', 'generate_lead', {...pageInfo(),...googleDetails});
     if (pixelId) window.fbq('track', 'Lead', metaDetails, {eventID:inquiryId});
   });
 });

@@ -10,6 +10,8 @@
     ? {top:'/',sessions:'/sessions',compare:'/compare',rates:'/rates',pack:'/pack',writing:'/writing',vocals:'/vocals',mixing:'/mixing'}
     : {};
   const pathFor = id => Object.hasOwn(paths,id) ? paths[id] : null;
+  const titles = {sessions:'Studio sessions',compare:'Hear the difference',rates:'Studio rates',
+    pack:'Late Night Situations, Vol. 1',writing:'Songwriting rates',vocals:'Recorded vocal rates',mixing:'Vocal mixing rates'};
   const idFor = path => Object.keys(paths).find(id => paths[id] === path);
   const compact = new URLSearchParams(location.search).get('layout') === 'compact';
   const target = id => document.getElementById(compact && id === 'sessions' ? 'rates' : id);
@@ -20,6 +22,8 @@
   function move(id, instant, takeFocus) {
     const el = target(id);
     if (!el) return;
+    document.title = id === 'top' ? 'Deric Music — Songwriting, vocals & mixing' : titles[id] + ' — Deric Music';
+    window.dispatchEvent(new Event('studio:route'));
     if (el.matches('#packages details')) el.open = true;
     if (takeFocus) focus(el.querySelector(':scope > summary') || el);
     const behavior = instant ? 'instant' : 'auto';

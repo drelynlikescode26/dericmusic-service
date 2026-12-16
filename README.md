@@ -34,9 +34,9 @@ Use campaign-tagged ad URLs, for example:
 
 Standard UTM fields are carried between pages in session storage and included in inquiry emails. Unattributed inquiries are labelled direct_or_unattributed. Submission counts by campaign are available from the inquiry records; email attribution alone does not calculate visit-to-lead conversion rates or optimize an ad platform.
 
-`js/tracking-config.js` accepts a public GA4 measurement ID and/or Meta Pixel ID. Both are currently blank, so no Google or Meta measurement tag is active. Once IDs are connected, tags run only on service.dericmusic.com after the visitor allows measurement. GPC and Do Not Track disable these optional tags. Conversion events exclude contact/project text and use only allowlisted service/package values. GA4 uses generate_lead with service_category and optional service_package; Meta uses Lead with an inquiry reference as event ID and optional content_name. Events fire only after Formspree confirms acceptance. No purchase event or revenue value is fabricated.
+Google Analytics 4 runs only on service.dericmusic.com after opt-in. Global Privacy Control and Do Not Track disable measurement. Meta Pixel is inactive. Keep automatic enhanced measurement off to avoid duplicate route views or form interactions. Leave intake free of tags.
 
-Events include audio_play, mix_switch, package_select, checkout_click and generate_lead. To finish account reporting, connect the correct ID, verify a real event in the provider dashboard, mark generate_lead as a GA4 key event or Lead as the intended Meta conversion, and connect it to the relevant ads account. Update privacy.html when tags are activated. Account ID and dashboard access are still needed.
+Events include page_view, audio_play, mix_switch, package_select, checkout_click and generate_lead. The last event requires a confirmed Formspree success and only includes allowlisted categories and packages as inquiry details. Checkout clicks are not purchases.
 
 ## Mobile and validation
 
@@ -44,4 +44,4 @@ The homepage uses the owner's approved EPK portrait, with the photo above the he
 
 Custom play/pause and seek controls enhance native audio; native controls remain if JavaScript is unavailable. One track plays at a time, with a direct audio link on playback errors.
 
-25 automated DOM/behavior checks cover navigation, local routes, form validation and budget choices, submission outcomes/duplicates, inquiry references, all four exact package handoffs, audio controls, and consent-gated conversions. Live Formspree acceptance and inbox receipt were verified. No payment was made. Rendered desktop/iPhone QA remains pending because local browser access was disabled. Real analytics-provider verification also remains pending.
+25 automated DOM/behavior checks cover navigation, local routes, form validation and budget choices, submission outcomes/duplicates, inquiry references, all four exact package handoffs, audio controls, and consent-gated conversions. Live Formspree acceptance and inbox receipt were verified. No payment was made. Rendered desktop/iPhone QA remains pending because local browser access was disabled.

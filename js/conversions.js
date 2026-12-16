@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
       window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
       window.gtag('consent', 'default', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
       window.gtag('js', new Date());
-      window.gtag('config', ga4Id, {...pageInfo(),send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+      window.gtag('config', ga4Id, {...pageInfo(),cookie_domain:location.hostname,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
       window.gtag('event', 'page_view', pageInfo());
       const tag = document.createElement('script');
       tag.async = true; tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
@@ -51,6 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function storePreference(allowed) {
     consent = allowed && !protectedBrowser;
+    if (ga4Id) window['ga-disable-' + ga4Id] = !consent;
     try { localStorage.setItem(preferenceKey, JSON.stringify({allowed:consent,updated:new Date().toISOString()})); } catch (_) {}
     if (consent) {
       if (started) {
@@ -74,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dialog = document.createElement('dialog');
       dialog.id = 'measurement-preferences'; dialog.className = 'tracking-dialog';
       dialog.setAttribute('aria-labelledby', 'measurement-title');
-      dialog.innerHTML = '<h2 id="measurement-title">Measurement preferences</h2><p>Optional analytics and advertising tools help me understand which visits turn into inquiries. Your name, email, and project details are not sent in conversion events.</p><p>Your inquiry works either way. <a href="/privacy">Read the privacy details</a>.</p><div class="form-actions"><button type="button" class="button button-secondary" data-measure="no">Essential only</button><button type="button" class="button" data-measure="yes">Allow measurement</button></div>';
+      dialog.innerHTML = '<h2 id="measurement-title">Measurement preferences</h2><p>With your permission, Google Analytics uses cookies to count visits, listens, checkout clicks and completed inquiries. Your contact details and project notes stay out of these events.</p><p>Your inquiry works either way. <a href="/privacy">Read the privacy details</a>.</p><div class="form-actions"><button type="button" class="button button-secondary" data-measure="no">Essential only</button><button type="button" class="button" data-measure="yes">Allow measurement</button></div>';
       document.body.append(dialog);
       dialog.querySelectorAll('[data-measure]').forEach(button=>button.addEventListener('click',()=>{ storePreference(button.dataset.measure==='yes'); dialog.close(); }));
       dialog.addEventListener('cancel',()=>storePreference(false));
@@ -83,8 +84,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   let saved = false;
   try { saved = localStorage.getItem(preferenceKey) !== null; } catch (_) {}
-  if (available && !saved && !protectedBrowser) openPreferences();
+  if (available && !saved && !protectedBrowser && !/^\/privacy(?:\.html)?\/?$/.test(location.pathname)) openPreferences();
   start();
+  let lastPath = location.pathname;
+  window.addEventListener('studio:route', () => {
+    if (lastPath === location.pathname) return;
+    lastPath = location.pathname;
+    if (available && consent && started && ga4Id) window.gtag('event', 'page_view', pageInfo());
+  });
   function measure(event,fields) {
     if (!available || !consent || !started) return;
     if (ga4Id) window.gtag('event',event,{...pageInfo(),...fields});

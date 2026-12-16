@@ -31,8 +31,8 @@ document.addEventListener('DOMContentLoaded', () => {
       window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
       window.gtag('consent', 'default', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
       window.gtag('js', new Date());
-      window.gtag('config', ga4Id, {...pageInfo(),cookie_domain:location.hostname,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
-      window.gtag('event', 'page_view', pageInfo());
+      // The Google tag owns the initial view. Only client-side route changes need a manual view.
+      window.gtag('config', ga4Id, {...pageInfo(),cookie_domain:location.hostname,send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false});
       const tag = document.createElement('script');
       tag.async = true; tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
       document.head.append(tag);

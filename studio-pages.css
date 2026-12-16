@@ -1,0 +1,74 @@
+/* Shared navigation and interior pages */
+footer.studio-footer{display:grid;grid-template-columns:auto 1fr;gap:24px 5%;border-top:1px solid #fff4}
+.studio-footer .brand{grid-row:span 2}
+.footer-links,.footer-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(18px,2.5vw,46px)}
+.footer-links{font-size:clamp(16px,1.36vw,22px);letter-spacing:-.04em}
+.footer-meta{font-weight:500;font-size:14px}
+.footer-meta small{font-size:13px;margin-left:auto}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.inside .letter figure img{aspect-ratio:1.64;object-fit:cover;object-position:50% 32%}
+.page-faq .letter figure img,.page-reviews .letter figure img{object-position:50% 19%}
+.page-sample-packs .letter figure{width:60%}
+.page-sample-packs .letter figure img{aspect-ratio:1}
+.page-recorded-vocals .letter h1,.page-services .letter h1{font-size:min(8.45vw,140px)}
+.inside .paper{align-self:start;overflow-wrap:anywhere}
+.inside .paper h2,.inside .paper h3{font-weight:850;letter-spacing:-.055em;line-height:1.09;margin:0}
+.inside .paper h2{display:flex;align-items:baseline;gap:12px;font-size:clamp(25px,2.45vw,42px)}
+.inside .paper h2 strong{font-size:.75em;white-space:nowrap;letter-spacing:-.04em;margin-left:auto;color:var(--sun)}
+.inside .paper h2 b{font:700 15px monospace;color:var(--sun)}
+.inside .paper h3{font-size:21px;margin:25px 0 12px}
+.inside .paper p{font-size:clamp(16px,1.17vw,20px);line-height:1.52;letter-spacing:-.015em}
+.inside .paper p a{color:var(--sun);font-weight:700}
+.entry{padding:26px 0;border-top:1px solid #c9bdb3}
+.entry:first-child{border-top:none;padding-top:6px}
+.entry p,#late-night-situations p{margin:12px 0 0}
+.entry:last-child{padding-bottom:6px}
+.paper .links{display:flex;align-items:center;gap:16px 26px;flex-wrap:wrap;margin:20px 0 4px}
+.paper .links+.entry{margin-top:26px}
+.inside .paper a.line{text-decoration:none;letter-spacing:-.025em;color:var(--sun);font-weight:750;gap:8px}
+.inside .paper a.line:hover{color:var(--ink)}
+.inside .paper a.pill{text-decoration:none;font-size:16px;padding:13px 21px}
+.inside .paper a.pill:hover{background:var(--sun)}
+.inside .paper summary{font-size:clamp(21px,1.95vw,34px);padding-block:20px}
+.paper summary span[aria-hidden="true"]{flex:none;white-space:nowrap}
+.inside .paper iframe{display:block;width:100%;border:none;margin-top:18px}
+.review{padding:25px 0;border-bottom:1px solid #c9bdb3}
+.review:first-child{padding-top:4px}
+.review blockquote{font-size:clamp(20px,1.62vw,30px);line-height:1.24;letter-spacing:-.04em;font-weight:660;margin:0 0 14px}
+.review figcaption{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.review img{border-radius:50%;object-fit:cover}
+.review span{color:var(--sun);margin-left:auto;letter-spacing:.08em}
+.credit,.recording{border-bottom:1px solid #c9bdb3}
+.credit,.recording .play{display:flex;align-items:center;gap:12px;padding:16px 0;width:100%;text-align:left}
+.credit{flex-wrap:wrap}
+.credit small,.recording small{margin-left:auto;font-size:14px;color:#5e534b}
+.recording small{white-space:nowrap}
+.recording .play strong{font-size:clamp(17px,1.5vw,25px);line-height:1.15;letter-spacing:-.035em}
+.recording .play:hover,.recording .playing,.recording .play:before{color:var(--sun)}
+.recording .play:before{flex:none}
+.listen-bar{display:flex;align-items:center;gap:14px;margin:-4px 0 14px}
+.listen-bar input{width:100%;accent-color:var(--sun);margin:0}
+.listen-bar output{font:14px monospace}
+@media(max-width:900px){
+  footer.studio-footer{grid-template-columns:1fr;gap:20px;padding-block:30px}
+  .footer-meta small{margin-left:0}
+  .footer-links,.footer-meta{gap:12px 20px}
+  .inside .letter h1{font-size:min(13vw,94px)}
+  .page-recorded-vocals .letter h1,.page-services .letter h1{font-size:min(11.3vw,80px)}
+  .inside .letter figure{top:0}
+  .inside .letter p{margin-top:clamp(36px,6vw,54px)}
+  .page-sample-packs .letter figure{width:28%;right:6%;top:-3%}
+  .inside .paper summary{font-size:clamp(18px,4.6vw,25px);line-height:1.17;gap:9px;padding-block:17px}
+}
+@media(max-width:580px){
+  .project-page:not(.privacy-page) .letter h1{font-size:14.2vw}
+  .inside .paper{padding-block:16px 26px}
+  .inside .paper h2{font-size:24px}
+  .entry,.review{padding-block:20px}
+  .review span{letter-spacing:0}
+  .recording small{font-size:12px}
+  .recording .play{gap:9px}
+  .page-recorded-vocals .letter p,.page-services .letter p{margin-top:42px}
+  .footer-meta small{width:100%}
+  .credit small{width:100%;margin-top:-4px}
+}

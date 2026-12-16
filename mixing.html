@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://service.dericmusic.com/assets/mix-motion.jpg">
 <link rel="icon" href="assets/deric-music.png"><link rel="preload" href="assets/dmsans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="studio.css"><script defer src="base.js"></script><script defer src="studio.js?v=paths1"></script><script defer src="project.js?v=paths1"></script><link rel="stylesheet" href="sessions.css">
-<script defer src="js/tracking-config.js"></script><script defer src="js/conversions.js"></script><script defer src="/routes.js"></script></head>
+<script defer src="js/tracking-config.js"></script><script defer src="js/conversions.js"></script><script defer src="/routes.js"></script><link rel="stylesheet" href="studio-pages.css"></head>
 <body>
 <header class="shell">
 <a href="/" class="brand"><img src="assets/deric-music.png" alt="Deric Music"></a>
@@ -53,7 +53,7 @@
 </div></div></section>
 <section class="rates shell" id="rates"><div class="ratelead"><h2>Studio rates.</h2><p>Prices in USD, per song. Need a different setup? <a class="line" href="/project">Tell me about your track</a></p></div>
 <div id="packages"></div>
-<aside><span>★★★★★</span><q>He understood exactly what I was looking for and incorporated all of my requests perfectly.</q><a class="line" href="https://service.dericmusic.com/reviews" target="_blank" rel="noopener">Songwriting client on Fiverr <i class="up"></i></a></aside>
+<aside><span>★★★★★</span><q>He understood exactly what I was looking for and incorporated all of my requests perfectly.</q><a class="line" href="/reviews">Songwriting client on Fiverr <i class="up"></i></a></aside>
 </section>
 <section id="pack"><div class="shell two"><div class="product"><img loading="lazy" src="assets/late-night.jpg" alt="Late Night Situations Vol. 1 cover"><span>$20</span></div>
 <div><span class="tag">Vocal pack · Vol. 1</span><h2>Late Night<br>Situations</h2>
@@ -63,7 +63,20 @@
 <a class="pill" href="mailto:contact@dericmusic.com?subject=Late%20Night%20Situations%20Vol.%201">Ask about the pack <i class="up"></i></a>
 <small class="delivery">Vocal-only edition · $20 USD at launch</small>
 </div></div></section></main>
-<footer class="shell"><a href="/" class="brand"><img src="assets/deric-music.png" alt="Deric Music"></a><a href="mailto:contact@dericmusic.com">contact@dericmusic.com</a><a href="https://service.dericmusic.com/how-it-works">How it works</a><a href="https://epk.dericmusic.com/">Artist EPK</a><a href="/privacy">Privacy</a><button type="button" data-tracking-settings hidden>Privacy settings</button></footer>
+<footer class="shell studio-footer">
+  <a href="/" class="brand" aria-label="Deric Music home"><img src="assets/deric-music.png" alt="Deric Music"></a>
+  <div class="footer-links">
+    <a href="/services">Services</a><a href="/work">Hear my work</a><a href="/reviews">Reviews</a>
+    <a href="/how-it-works">How it works</a><a href="/faq">FAQ</a><a href="/privacy">Privacy</a>
+  </div>
+  <div class="footer-meta">
+    <a href="mailto:contact@dericmusic.com">contact@dericmusic.com</a>
+    <a href="https://instagram.com/envyderic" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://epk.dericmusic.com/">Artist EPK</a>
+    <button type="button" data-tracking-settings hidden>Measurement preferences</button>
+    <small>© 2026 Deric Music. All rights reserved.</small>
+  </div>
+</footer>
 <dialog><form method="dialog"><button aria-label="Close">×</button></form><span class="tag">Deric Music</span><h3></h3><p></p><a class="pill" target="_blank" rel="noopener">Continue to Stripe <i class="up"></i></a><a id="ask" class="line" href="/project">Ask about this package</a><small>This opens live checkout. No payment is taken here.</small></dialog>
 <dialog id="screen" aria-labelledby="clip-name"><div><form method="dialog"><button aria-label="Close video">×</button></form><h3 id="clip-name"></h3><video controls playsinline preload="none"></video></div></dialog>
 </body></html>

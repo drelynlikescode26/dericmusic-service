@@ -6,13 +6,12 @@ const routes = {
   rates: ['Studio rates', 'Compare Deric’s songwriting, vocals and mixing packages.'],
   writing: ['Songwriting rates', 'Book a hook or a full song with Deric.'],
   vocals: ['Recorded vocal rates', 'Explore feature and full record options with Deric.', 'stack-motion.jpg'],
-  mixing: ['Vocal mixing rates', 'Explore vocal mixing and mastering packages with Deric.', 'mix-motion.jpg'],
-  faq: ['Frequently asked questions', 'Find answers about booking, delivery and release terms.']
+  mixing: ['Vocal mixing rates', 'Explore vocal mixing and mastering packages with Deric.', 'mix-motion.jpg']
 };
 for (const [name,[title,desc,image='hook-motion.jpg']] of Object.entries(routes)) {
   const read = file => fs.readFileSync(file,'utf8').replaceAll('\r\n','\n');
   const url = 'https://service.dericmusic.com/'+name;
-  const html = read(name==='faq'?'how-it-works.html':'index.html')
+  const html = read('index.html')
     .replace(/<title>.*?<\/title>/,'<title>'+title+' — Deric Music</title>')
     .replace(/(<meta property="og:title" content=")[^"]+/, '$1'+title+' — Deric Music')
     .replace(/(<meta (?:property="og:description"|name="description") content=")[^"]+/g,'$1'+desc)
@@ -23,4 +22,13 @@ for (const [name,[title,desc,image='hook-motion.jpg']] of Object.entries(routes)
   if (process.argv.includes('--check')) {
     if (read(file)!==html) throw Error('Refresh '+file+' with node build-routes.cjs');
   } else fs.writeFileSync(file,html);
+}
+
+if (process.argv.includes('--check')) {
+  for (const file of fs.readdirSync('.').filter(name => name.endsWith('.html'))) {
+    const page = fs.readFileSync(file,'utf8');
+    for (const marker of ['href="studio.css"', 'href="studio-pages.css"', 'studio-footer', 'href="/faq"', 'href="/privacy"']) {
+      if (!page.includes(marker)) throw Error(file+' is missing '+marker);
+    }
+  }
 }

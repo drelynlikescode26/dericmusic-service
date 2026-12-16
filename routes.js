@@ -1,10 +1,14 @@
 // Preserve the studio player during section navigation. The HTML entry pages
 // also let GitHub Pages open each clean URL directly from outside the site.
 (() => {
+  if (/^\/how-it-works(?:\.html)?\/?$/.test(location.pathname) && location.hash === '#faq') {
+    location.replace('/faq' + location.search);
+    return;
+  }
   const studio = document.querySelector('main#top');
   const paths = studio
     ? {top:'/',sessions:'/sessions',rates:'/rates',pack:'/pack',writing:'/writing',vocals:'/vocals',mixing:'/mixing'}
-    : document.getElementById('faq') ? {faq:'/faq'} : {};
+    : {};
   const pathFor = id => Object.hasOwn(paths,id) ? paths[id] : null;
   const idFor = path => Object.keys(paths).find(id => paths[id] === path);
   const compact = new URLSearchParams(location.search).get('layout') === 'compact';

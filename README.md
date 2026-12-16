@@ -4,11 +4,12 @@ Static site for service.dericmusic.com. GitHub Pages publishes the main branch.
 
 ## Section links
 
-Edit `index.html` for studio sections and `how-it-works.html` for the FAQ. Run
-`node build-routes.cjs` after changing either page and commit the generated HTML
-alongside it. Run `node build-routes.cjs --check` to check for stale copies.
+Edit `index.html` for studio sections and `faq.html` for the standalone FAQ. Run
+`node build-routes.cjs` after changing the homepage and commit the generated HTML
+alongside it. Run `node build-routes.cjs --check` to check for stale copies and
+verify the studio styles, footer, FAQ and privacy links on every public page.
 GitHub Pages serves these files at /pack, /rates, /sessions, /writing, /vocals,
-/mixing and /faq. The script `routes.js` handles in-page navigation and older
+/mixing. The script `routes.js` handles in-page navigation and older
 bookmarks with fragments.
 
 The homepage is a short introduction. The menu leads to service pages and the sample pack. Standard service packages link directly to Stripe. Custom work uses the project inquiry form. After payment, buyers email their Stripe receipt and project materials to contact@dericmusic.com.

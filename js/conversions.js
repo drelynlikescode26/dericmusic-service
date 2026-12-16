@@ -67,20 +67,36 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   document.querySelectorAll('[data-tracking-settings]').forEach(button => {
     button.hidden = !available || protectedBrowser;
-    button.addEventListener('click', () => openPreferences());
+    button.addEventListener('click', () => openPreferences(button));
   });
-  function openPreferences() {
-    let dialog = document.getElementById('measurement-preferences');
-    if (!dialog) {
-      dialog = document.createElement('dialog');
-      dialog.id = 'measurement-preferences'; dialog.className = 'tracking-dialog';
-      dialog.setAttribute('aria-labelledby', 'measurement-title');
-      dialog.innerHTML = '<h2 id="measurement-title">Measurement preferences</h2><p>With your permission, Google Analytics uses cookies to count visits, listens, checkout clicks and completed inquiries. Your contact details and project notes stay out of these events.</p><p>Your inquiry works either way. <a href="/privacy">Read the privacy details</a>.</p><div class="form-actions"><button type="button" class="button button-secondary" data-measure="no">Essential only</button><button type="button" class="button" data-measure="yes">Allow measurement</button></div>';
-      document.body.append(dialog);
-      dialog.querySelectorAll('[data-measure]').forEach(button=>button.addEventListener('click',()=>{ storePreference(button.dataset.measure==='yes'); dialog.close(); }));
-      dialog.addEventListener('cancel',()=>storePreference(false));
+  function openPreferences(opener) {
+    let bar = document.getElementById('measurement-preferences');
+    if (!bar) {
+      bar = document.createElement('section');
+      bar.id = 'measurement-preferences';
+      bar.setAttribute('aria-label','Measurement preferences');
+      bar.innerHTML = `
+        <div class="measure-copy">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M21.5 12A9.5 9.5 0 1 1 12 2.5a5 5 0 0 0 4.4 5.2 5 5 0 0 0 5.1 4.3Z"/><path stroke-width="2.8" d="M7.5 10h.01M11 16h.01M15.5 13h.01M19 4h.01"/>
+          </svg>
+          <span>Allow Google Analytics cookies?</span>
+          <a href="/privacy">Privacy</a>
+        </div>
+        <div class="measure-actions">
+          <button type="button" data-measure="no">Decline</button>
+          <button type="button" data-measure="yes">Allow</button>
+        </div>`;
+      document.body.append(bar);
+      bar.querySelectorAll('[data-measure]').forEach(button=>button.addEventListener('click',()=>{
+        storePreference(button.dataset.measure === 'yes');
+        bar.hidden = true;
+        if (bar.returnFocus) bar.returnFocus.focus({preventScroll:true});
+      }));
     }
-    dialog.showModal();
+    bar.hidden = false;
+    bar.returnFocus = opener;
+    if (opener) bar.querySelector('button').focus({preventScroll:true});
   }
   let saved = false;
   try { saved = localStorage.getItem(preferenceKey) !== null; } catch (_) {}
@@ -111,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   window.addEventListener('studio:compare',({detail})=>{
     if (detail==='play') measure('audio_play',{clip:'mix_comparison'});
-    if (detail==='rough'|| detail==='final') measure('mix_switch',{mix_version:detail});
+    if (['raw','mixed','mastered'].includes(detail)) measure('mix_switch',{mix_version:detail});
   });
   document.addEventListener('click',event=>{
     const el=event.target.closest('[data-package]');

@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://service.dericmusic.com/assets/hook-motion.jpg">
 <link rel="icon" href="assets/deric-music.png"><link rel="preload" href="assets/dmsans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="studio.css"><script defer src="base.js"></script><script defer src="studio.js?v=studio4"></script><script defer src="project.js?v=paths1"></script><link rel="stylesheet" href="sessions.css">
-<script defer src="js/tracking-config.js?v=905fb71"></script><script defer src="js/conversions.js?v=views2"></script><script defer src="/routes.js?v=905fb71"></script><link rel="stylesheet" href="studio-pages.css"><link rel="stylesheet" href="compare.css"><script defer src="compare.js"></script></head>
+<script defer src="js/tracking-config.js?v=905fb71"></script><script defer src="js/conversions.js?v=bar3"></script><script defer src="/routes.js?v=905fb71"></script><link rel="stylesheet" href="studio-pages.css?v=bar3"><link rel="stylesheet" href="compare.css?v=show3"><script defer src="compare.js?v=show3"></script></head>
 <body>
 <header class="shell">
 <a href="/" class="brand"><img src="assets/deric-music.png" alt="Deric Music"></a>
@@ -54,20 +54,25 @@
 <section id="compare" aria-labelledby="compare-title">
 <div class="shell">
   <div><h2 id="compare-title">Hear the<br><em>difference.</em></h2>
-    <p>Press play and switch mixes as the take loops. Listen for the vocal sitting over the beat.</p>
+    <p>Press play and switch between the raw take, mix and master. The volume is matched so you can hear how the vocal sits in the beat.</p>
     <a class="line" href="/mixing">Mixing from $45 <i class="up" aria-hidden="true"></i></a>
   </div>
   <div>
-    <div class="ab-label"><span>Mix comparison</span><output aria-live="off">0:00 / 0:08</output></div>
+    <div class="ab-label"><span>Show Me Somethin</span><output aria-live="off">0:00 / 0:15</output></div>
     <div class="ab-strip"><button class="play ab-play" aria-label="Play mix comparison"></button>
       <div class="ab-scrub"><div class="ab-wave"></div><input type="range" min="0" max="1000" value="0" aria-label="Comparison position"></div>
     </div>
     <div class="ab-choices" role="group" aria-label="Choose a mix">
-      <button data-mix="assets/audio/studio-rough.mp3" aria-pressed="true">Rough mix</button>
-      <button data-mix="assets/audio/studio-final.mp3" aria-pressed="false">Final mix</button>
+      <button data-mix="assets/audio/show-me-somethin-raw.mp3" data-stage="raw" aria-pressed="true">Raw</button>
+      <button data-mix="assets/audio/show-me-somethin-mixed.mp3" data-stage="mixed" aria-pressed="false">Mixed</button>
+      <button data-mix="assets/audio/show-me-somethin-mastered.mp3" data-stage="mastered" aria-pressed="false">Mastered</button>
     </div>
-    <p class="ab-note" role="status" hidden>Try the individual clips instead. <a href="assets/audio/studio-rough.mp3">Rough mix</a> · <a href="assets/audio/studio-final.mp3">Final mix</a></p>
-    <noscript><audio controls preload="none" src="assets/audio/studio-rough.mp3"></audio><audio controls preload="none" src="assets/audio/studio-final.mp3"></audio></noscript>
+    <p class="ab-note" role="status" hidden>Open each clip separately. <a href="assets/audio/show-me-somethin-raw.mp3">Raw</a> · <a href="assets/audio/show-me-somethin-mixed.mp3">Mixed</a> · <a href="assets/audio/show-me-somethin-mastered.mp3">Mastered</a></p>
+    <noscript><style>.ab-strip,.ab-choices{display:none}</style>
+      <p>Raw</p><audio controls preload="none" src="assets/audio/show-me-somethin-raw.mp3"></audio>
+      <p>Mixed</p><audio controls preload="none" src="assets/audio/show-me-somethin-mixed.mp3"></audio>
+      <p>Mastered</p><audio controls preload="none" src="assets/audio/show-me-somethin-mastered.mp3"></audio>
+    </noscript>
   </div>
 </div></section>
 <section class="rates shell" id="rates"><div class="ratelead"><h2>Studio rates.</h2><p>Prices in USD, per song. Need a different setup? <a class="line" href="/project">Tell me about your track</a></p></div>

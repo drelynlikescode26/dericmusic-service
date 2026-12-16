@@ -1,4 +1,4 @@
-// Both channels start on one clock. A short gain ramp avoids clicks on a switch.
+// All three stages start on one clock. A short gain ramp avoids clicks on a switch.
 (() => {
  const panel=document.querySelector('#compare');
  if (!panel) return;
@@ -6,12 +6,13 @@
  const time=panel.querySelector('output'), buttons=[...panel.querySelectorAll('[data-mix]')];
  const note=panel.querySelector('.ab-note');
  let context, decoded, nodes=[], selected=0, offset=0, startAt=0, frame, requested=false;
- let duration=8.4;
+ let duration=15;
+ const clock=seconds=>Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
  function paint(){
    const position=nodes.length ? (offset+Math.max(0,context.currentTime-startAt))%duration : offset;
    seek.value=position/duration*1000;
    seek.parentElement.style.setProperty('--progress',seek.value/10+'%');
-   time.value='0:0'+Math.floor(position)+' / 0:08';
+   time.value=clock(position)+' / '+clock(Math.round(duration));
    seek.setAttribute('aria-valuetext',position.toFixed(1)+' seconds of '+duration.toFixed(1));
    if(nodes.length) frame=requestAnimationFrame(paint);
  }
@@ -72,7 +73,7 @@
    selected=i;
    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
    nodes.forEach(({volume},j)=>volume.gain.setTargetAtTime(Number(i===j),context.currentTime,.008));
-   if(nodes.length)window.dispatchEvent(new CustomEvent('studio:compare',{detail:i?'final':'rough'}));
+   if(nodes.length)window.dispatchEvent(new CustomEvent('studio:compare',{detail:button.dataset.stage}));
  });
  seek.oninput=()=>{
    const pos=Number(seek.value)/1000*duration;

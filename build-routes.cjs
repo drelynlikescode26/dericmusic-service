@@ -1,7 +1,7 @@
 // GitHub Pages serves /pack from pack.html. Regenerate after source page edits.
 const fs = require('node:fs');
 const routes = {
-  compare: ['Hear the difference', 'Switch between the rough and final mix of the same vocal take.', 'mix-motion.jpg'],
+  compare: ['Hear the difference', 'Hear Show Me Somethin at three stages. Switch between the raw take, mix and master.', 'mix-motion.jpg'],
   pack: ['Late Night Situations, Vol. 1', 'Preview the vocal pack by Deric and Ziya. Hear all nine samples and ask about the vocal-only edition.', 'late-night.jpg'],
   sessions: ['Studio sessions', 'Hear a beat turn into a hook, vocals stack up and a rough mix become a final record.'],
   rates: ['Studio rates', 'Compare Deric’s songwriting, vocals and mixing packages.'],
@@ -27,7 +27,7 @@ for (const [name,[title,desc,image='hook-motion.jpg']] of Object.entries(routes)
 
 if (process.argv.includes('--check')) {
   for (const file of fs.readdirSync('.').filter(name => name.endsWith('.html'))) {
-    const page = fs.readFileSync(file,'utf8');
+    const page = fs.readFileSync(file,'utf8').replace(/(href="studio-pages\.css)\?v=[\w.-]+"/g,'$1"');
     for (const marker of ['href="studio.css"', 'href="studio-pages.css"', 'studio-footer', 'href="/faq"', 'href="/privacy"']) {
       if (!page.includes(marker)) throw Error(file+' is missing '+marker);
     }

@@ -74,9 +74,24 @@ footer.studio-footer{display:grid;grid-template-columns:auto 1fr;gap:24px 5%;bor
 }
 
 #files-link{margin-top:20px;color:var(--sun)}
-.tracking-dialog h2{font-size:32px;line-height:1.04;letter-spacing:-.05em}
-.tracking-dialog p{font-size:16px;margin:16px 0}
-.tracking-dialog a{text-decoration:underline}
-.tracking-dialog .form-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.tracking-dialog button{flex:1 1 146px;padding:12px 8px;color:var(--paper);background:var(--ink);font-size:15px;font-weight:700;border-radius:24px}
-.tracking-dialog button:hover{background:var(--sun)}
+/* Keep the studio usable while visitors decide. */
+#measurement-preferences:not([hidden]){
+  position:fixed;z-index:4;left:max(16px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:18px;padding:8px 9px 8px 16px;
+  color:var(--paper);background:#171415;border:1px solid #fff8ef38;border-radius:16px;
+  box-shadow:0 5px 24px #11040833;font-size:14px;font-weight:550;letter-spacing:-.015em;
+  max-height:45dvh;overflow:auto
+}
+.measure-copy,.measure-actions{display:flex;align-items:center;gap:8px}
+.measure-copy svg{flex:none}
+.measure-copy a{margin-left:auto;text-decoration:underline;text-underline-offset:3px;color:#ebdeda;font-size:13px}
+.measure-actions button{font-weight:700;background:#fff8ef12;border:1px solid #fff8ef50;border-radius:24px;min-width:84px;min-height:44px;padding:0 14px}
+.measure-actions button:is(:hover,:focus-visible){background:var(--paper);color:var(--ink)}
+body:has(#measurement-preferences:not([hidden])) footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+body:has(input:not([type=range]):focus,textarea:focus,select:focus) #measurement-preferences:not(:focus-within){visibility:hidden}
+@media(max-width:620px){
+  #measurement-preferences:not([hidden]){left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));display:grid;padding:10px;gap:8px;font-size:13px}
+  .measure-actions button{flex:1}
+  body:has(#measurement-preferences:not([hidden])) footer{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+}
+@media(max-width:355px){.measure-copy svg{display:none}}

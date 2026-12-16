@@ -47,9 +47,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Extend this list only when a future service is ready to accept inquiries.
   const serviceKeys = ['writing', 'vocals', 'engineering', 'custom', 'unsure'];
   if(query.get('layout')==='compact'){
-    document.querySelectorAll('a[href^="./"]').forEach(a=>a.search='?layout=compact');
+    document.querySelectorAll('a[href="./"],a[href="/"],a[href="/pack"],a[href="/rates"]').forEach(a=>a.search='?layout=compact');
     document.querySelector('nav a').textContent='Services';
-    document.querySelector('nav a').hash='rates';
+    document.querySelector('nav a').href='/rates?layout=compact';
     document.querySelector('nav a:nth-child(2)').remove();
   }
   const preferred = query.get('need');

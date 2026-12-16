@@ -36,8 +36,8 @@ const compact=params.get('layout')==='compact';
 const initialReel=Math.max(0,reels.findIndex(([name])=>name===params.get('clip')+'-motion'));
 if(compact){
  one('#sessions').remove();
- one('nav a[href="#sessions"]').remove();
- for(const a of all('a[href="project.html"]'))a.search='?layout=compact';
+ one('nav a[href="/sessions"]').remove();
+ for(const a of all('a[href="/project"]'))a.search='?layout=compact';
 
 }else{
 const rail=one('.reels'),queue=one('.queue'),seek=one('#seek'),play=one('#toggle');
@@ -167,7 +167,7 @@ for(const [id,name,terms,tiers] of groups){
  const row=document.createElement('div');row.className='tier';row.innerHTML='<h3>'+title+'</h3><p>'+desc+'</p><button class="pill">Book · $'+price+'</button>';
  one('button',row).onclick=()=>{
  const ask=one('#ask');ask.hidden=false;
- ask.href='project.html?package='+packageKeys[price]+(compact?'&layout=compact':'');
+ ask.href='/project?package='+packageKeys[price]+(compact?'&layout=compact':'');
  one('h3',dialog).textContent=title+' · $'+price;one('p',dialog).textContent=desc+' '+terms;one('a',dialog).href=link;dialog.showModal()};
  d.append(row)
  }
@@ -185,7 +185,7 @@ for(const [id,name,terms,tiers] of groups){
   };
   d.insertBefore(clip,one('.tier',d));
   const inquire=document.createElement('a');inquire.className='inquire';
-  inquire.href='project.html?layout=compact&need='+(id==='mixing'?'engineering':id);
+  inquire.href='/project?layout=compact&need='+(id==='mixing'?'engineering':id);
   inquire.textContent='Ask about '+name.toLowerCase();d.append(inquire)
  }
  one('#packages').append(d)
@@ -197,8 +197,6 @@ if(compact){
  player.onplay=()=>{video.pause();state()};
  one('#packages details').open=true;
 }
-function reveal(id){let el=document.getElementById(id.slice(1));if(el?.matches('#packages details')){el.open=true;el.scrollIntoView()}}
-all('.strip a').forEach(a=>a.onclick=()=>reveal(a.hash));reveal(location.hash);
 const samples=[['Part Time','62','C','part-time-mix'],['Wood','79','E','wood'],['Freaky Hoe','66','B♭','freaky-hoe-mix'],['Fuckin My Friend','89','G','fuckin-my-friend'],['Beneficial to Ya','76','B','beneficial-to-ya'],['Bright Like A','81','C','bright-like-a'],['All On Ya','64','A♭','all-on-ya'],['Bright Like A – Blue Hour','68','A','bright-like-a-blue-hour'],['Said It All','72','D','said-it-all-mix']];
 samples.forEach(([title,bpm,key,src],i)=>{
  const b=document.createElement('button');b.className='play';b.setAttribute('aria-label','Play '+title);b.dataset.audio=src;b.innerHTML=title+'<small>'+bpm+' BPM · '+key+' minor</small>';all('.samples')[i<3?0:1].append(b)

@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dialog = document.createElement('dialog');
       dialog.id = 'measurement-preferences'; dialog.className = 'tracking-dialog';
       dialog.setAttribute('aria-labelledby', 'measurement-title');
-      dialog.innerHTML = '<h2 id="measurement-title">Measurement preferences</h2><p>Optional analytics and advertising tools help me understand which visits turn into inquiries. Your name, email, and project details are not sent in conversion events.</p><p>Your inquiry works either way. <a href="privacy.html">Read the privacy details</a>.</p><div class="form-actions"><button type="button" class="button button-secondary" data-measure="no">Essential only</button><button type="button" class="button" data-measure="yes">Allow measurement</button></div>';
+      dialog.innerHTML = '<h2 id="measurement-title">Measurement preferences</h2><p>Optional analytics and advertising tools help me understand which visits turn into inquiries. Your name, email, and project details are not sent in conversion events.</p><p>Your inquiry works either way. <a href="/privacy">Read the privacy details</a>.</p><div class="form-actions"><button type="button" class="button button-secondary" data-measure="no">Essential only</button><button type="button" class="button" data-measure="yes">Allow measurement</button></div>';
       document.body.append(dialog);
       dialog.querySelectorAll('[data-measure]').forEach(button=>button.addEventListener('click',()=>{ storePreference(button.dataset.measure==='yes'); dialog.close(); }));
       dialog.addEventListener('cancel',()=>storePreference(false));

@@ -10,14 +10,14 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://service.dericmusic.com/">
 <meta property="og:image" content="https://service.dericmusic.com/assets/hook-motion.jpg">
 <link rel="icon" href="assets/deric-music.png"><link rel="preload" href="assets/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="studio.css"><script defer src="base.js"></script><script defer src="studio.js"></script><script defer src="project.js"></script><link rel="stylesheet" href="sessions.css">
-<script defer src="js/tracking-config.js"></script><script defer src="js/conversions.js"></script></head>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="studio.css"><script defer src="base.js"></script><script defer src="studio.js?v=paths1"></script><script defer src="project.js?v=paths1"></script><link rel="stylesheet" href="sessions.css">
+<script defer src="js/tracking-config.js"></script><script defer src="js/conversions.js"></script><script defer src="/routes.js"></script></head>
 <body>
 <header class="shell">
-<a href="#top" class="brand"><img src="assets/deric-music.png" alt="Deric Music"></a>
-<nav id="nav"><a href="#sessions">Studio sessions</a><a href="#rates">Services & rates</a><a href="#pack">Vocal pack</a></nav>
+<a href="/" class="brand"><img src="assets/deric-music.png" alt="Deric Music"></a>
+<nav id="nav"><a href="/sessions">Studio sessions</a><a href="/rates">Services & rates</a><a href="/pack">Vocal pack</a></nav>
 <button class="sound" aria-pressed="false" title="Toggle button sounds"><svg viewBox="0 0 28 22" width="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 9v4M8 5v12M14 2v18M20 7v8M26 9v4"/><path class="slash" d="m2 21 23-20" stroke-width="2"/></svg><span>Clicks off</span></button>
-<a href="project.html" class="pill start">Start a project <i class="up"></i></a>
+<a href="/project" class="pill start">Start a project <i class="up"></i></a>
 <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button>
 </header>
 <main id="top">
@@ -38,7 +38,7 @@
 <svg class="coil" viewBox="0 0 172 130" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3C-6 117 150 90 105 55 58 20 41 151 165 102M142 94l24 7-15 21"/></svg>
 </div>
 </section>
-<div class="strip"><div class="shell"><a href="#writing">Songwriting <span>from $100</span></a><i class="spark"></i><a href="#vocals">Recorded vocals <span>from $150</span></a><i class="spark"></i><a href="#mixing">Vocal mixing <span>from $45</span></a></div></div>
+<div class="strip"><div class="shell"><a href="/writing">Songwriting <span>from $100</span></a><i class="spark"></i><a href="/vocals">Recorded vocals <span>from $150</span></a><i class="spark"></i><a href="/mixing">Vocal mixing <span>from $45</span></a></div></div>
 <section class="sessions" id="sessions" aria-label="Studio sessions">
 <div class="shell"><h2>Studio sessions.</h2>
 <div class="desk">
@@ -51,9 +51,9 @@
 <div class="cuts" aria-label="Jump to a section"></div></div>
 <div class="queue" aria-label="Choose a session"></div>
 </div></div></section>
-<section class="rates shell" id="rates"><div class="ratelead"><h2>Studio rates.</h2><p>Prices in USD, per song. Need a different setup? <a class="line" href="project.html">Tell me about your track</a></p></div>
+<section class="rates shell" id="rates"><div class="ratelead"><h2>Studio rates.</h2><p>Prices in USD, per song. Need a different setup? <a class="line" href="/project">Tell me about your track</a></p></div>
 <div id="packages"></div>
-<aside><span>★★★★★</span><q>He understood exactly what I was looking for and incorporated all of my requests perfectly.</q><a class="line" href="https://service.dericmusic.com/reviews.html" target="_blank" rel="noopener">Songwriting client on Fiverr <i class="up"></i></a></aside>
+<aside><span>★★★★★</span><q>He understood exactly what I was looking for and incorporated all of my requests perfectly.</q><a class="line" href="https://service.dericmusic.com/reviews" target="_blank" rel="noopener">Songwriting client on Fiverr <i class="up"></i></a></aside>
 </section>
 <section id="pack"><div class="shell two"><div class="product"><img loading="lazy" src="assets/late-night.jpg" alt="Late Night Situations Vol. 1 cover"><span>$20</span></div>
 <div><span class="tag">Vocal pack · Vol. 1</span><h2>Late Night<br>Situations</h2>
@@ -63,7 +63,7 @@
 <a class="pill" href="mailto:contact@dericmusic.com?subject=Late%20Night%20Situations%20Vol.%201">Ask about the pack <i class="up"></i></a>
 <small class="delivery">Vocal-only edition · $20 USD at launch</small>
 </div></div></section></main>
-<footer class="shell"><a href="#top" class="brand"><img src="assets/deric-music.png" alt="Deric Music"></a><a href="mailto:contact@dericmusic.com">contact@dericmusic.com</a><a href="https://service.dericmusic.com/how-it-works.html">How it works</a><a href="https://epk.dericmusic.com/">Artist EPK</a><a href="privacy.html">Privacy</a><button type="button" data-tracking-settings hidden>Privacy settings</button></footer>
-<dialog><form method="dialog"><button aria-label="Close">×</button></form><span class="tag">Deric Music</span><h3></h3><p></p><a class="pill" target="_blank" rel="noopener">Continue to Stripe <i class="up"></i></a><a id="ask" class="line" href="project.html">Ask about this package</a><small>This opens live checkout. No payment is taken here.</small></dialog>
+<footer class="shell"><a href="/" class="brand"><img src="assets/deric-music.png" alt="Deric Music"></a><a href="mailto:contact@dericmusic.com">contact@dericmusic.com</a><a href="https://service.dericmusic.com/how-it-works">How it works</a><a href="https://epk.dericmusic.com/">Artist EPK</a><a href="/privacy">Privacy</a><button type="button" data-tracking-settings hidden>Privacy settings</button></footer>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><span class="tag">Deric Music</span><h3></h3><p></p><a class="pill" target="_blank" rel="noopener">Continue to Stripe <i class="up"></i></a><a id="ask" class="line" href="/project">Ask about this package</a><small>This opens live checkout. No payment is taken here.</small></dialog>
 <dialog id="screen" aria-labelledby="clip-name"><div><form method="dialog"><button aria-label="Close video">×</button></form><h3 id="clip-name"></h3><video controls playsinline preload="none"></video></div></dialog>
 </body></html>

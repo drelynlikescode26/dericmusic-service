@@ -17,12 +17,36 @@ document.addEventListener('DOMContentLoaded', () => {
     page_title:document.title
   });
   const preferenceKey = 'deric-measurement-v1';
+  const comparisonKey = 'deric-comparison-v1';
+  const visitGap = 30 * 60 * 1000;
+  const returnWindow = 90 * 24 * 60 * 60 * 1000;
+  const stages = ['raw','mixed','mastered'];
+  let memory = {};
   const protectedBrowser = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
   let consent = false;
   let started = false;
   const counted = new Set();
   try { consent = JSON.parse(localStorage.getItem(preferenceKey) || 'null')?.allowed === true; } catch (_) {}
   if (protectedBrowser) consent = false;
+  function clearComparison() {
+    memory = {};
+    try { localStorage.removeItem(comparisonKey); } catch (_) {}
+  }
+  if (!consent) clearComparison();
+  function visit() {
+    let state = memory;
+    try { state = JSON.parse(localStorage.getItem(comparisonKey)) || {}; } catch (_) {}
+    const age = Date.now() - state.last;
+    if (!Number.isFinite(age) || age < 0 || age >= returnWindow) {
+      clearComparison();
+      return {};
+    }
+    return age >= visitGap ? {returning:true} : state;
+  }
+  function remember(state) {
+    memory = state;
+    try { localStorage.setItem(comparisonKey,JSON.stringify(memory)); } catch (_) {}
+  }
   function start() {
     if (!available || !consent || started) return;
     started = true;
@@ -49,10 +73,12 @@ document.addEventListener('DOMContentLoaded', () => {
       document.head.append(tag);
     }
   }
-  function storePreference(allowed) {
+  function storePreference(allowed, save=true) {
     consent = allowed && !protectedBrowser;
     if (ga4Id) window['ga-disable-' + ga4Id] = !consent;
-    try { localStorage.setItem(preferenceKey, JSON.stringify({allowed:consent,updated:new Date().toISOString()})); } catch (_) {}
+    if (save) {
+      try { localStorage.setItem(preferenceKey, JSON.stringify({allowed:consent,updated:new Date().toISOString()})); } catch (_) {}
+    }
     if (consent) {
       if (started) {
         window.gtag?.('consent', 'update', {analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
@@ -61,10 +87,38 @@ document.addEventListener('DOMContentLoaded', () => {
       start();
     }
     else {
+      clearComparison();
       window.gtag?.('consent', 'update', {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
       window.fbq?.('consent', 'revoke');
     }
   }
+  // Respect a withdrawal in other tabs without reloading or interrupting playback.
+  window.addEventListener('storage', event=>{
+    if (event.key !== preferenceKey && event.key !== null) return;
+    let allowed = false;
+    try { allowed = JSON.parse(event.newValue)?.allowed === true; } catch (_) {}
+    storePreference(allowed,false);
+    renderStatus();
+    document.getElementById('measurement-preferences')?.remove();
+  });
+  const privacyPage = /^\/privacy(?:\.html)?\/?$/.test(location.pathname);
+  const optOut = privacyPage && new URLSearchParams(location.search).get('measurement') === 'off';
+  if (optOut) {
+    storePreference(false);
+    history.replaceState(history.state,'',location.pathname);
+  }
+  const status = document.querySelector('[data-measurement-status]');
+  function renderStatus() {
+    if (!status || !available) return;
+    let saved = false;
+    try { saved = JSON.parse(localStorage.getItem(preferenceKey))?.allowed === false; } catch (_) {}
+    status.hidden = false;
+    status.textContent = consent ? 'Analytics is on in this browser.' :
+      protectedBrowser || saved ? 'Analytics is off in this browser.' :
+      optOut ? 'Analytics is off for this page. Your browser couldn’t save the choice.' :
+      'Analytics is off unless you allow it.';
+  }
+  renderStatus();
   document.querySelectorAll('[data-tracking-settings]').forEach(button => {
     button.hidden = !available || protectedBrowser;
     button.addEventListener('click', () => openPreferences(button));
@@ -90,6 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.append(bar);
       bar.querySelectorAll('[data-measure]').forEach(button=>button.addEventListener('click',()=>{
         storePreference(button.dataset.measure === 'yes');
+        renderStatus();
         bar.hidden = true;
         if (bar.returnFocus) bar.returnFocus.focus({preventScroll:true});
       }));
@@ -100,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   let saved = false;
   try { saved = localStorage.getItem(preferenceKey) !== null; } catch (_) {}
-  if (available && !saved && !protectedBrowser && !/^\/privacy(?:\.html)?\/?$/.test(location.pathname)) openPreferences();
+  if (available && !saved && !protectedBrowser && !privacyPage) openPreferences();
   start();
   let lastPath = location.pathname;
   window.addEventListener('studio:route', () => {
@@ -126,16 +181,43 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const event of ['loadstart','ended']) player.addEventListener(event,()=>{played=false});
   }
   window.addEventListener('studio:compare',({detail})=>{
-    if (detail==='play') measure('audio_play',{clip:'mix_comparison'});
-    if (['raw','mixed','mastered'].includes(detail)) measure('mix_switch',{mix_version:detail});
+    if (!available || !consent || !started) return;
+    const playing = detail==='play';
+    const stage = playing ? document.querySelector('#compare [data-stage][aria-pressed="true"]')?.dataset.stage : detail;
+    if (!stages.includes(stage)) return;
+    const state = visit();
+    const fields = {clip:'mix_comparison',mix_version:stage};
+    if (playing) measure('audio_play',fields);
+    else measure('mix_switch',fields);
+    // Count the first observed playback or live switch, never a paused selection.
+    if (!state.last) {
+      measure('comparison_visit',fields);
+      if (state.returning) measure('comparison_return',fields);
+    }
+    const heard = new Set((Array.isArray(state.heard)?state.heard:[]).filter(s=>stages.includes(s)));
+    if (!heard.has(stage)) {
+      heard.add(stage);
+      measure('comparison_stage',fields);
+      if (heard.size===stages.length) measure('comparison_all_three',{clip:'mix_comparison'});
+    }
+    remember({...state,heard:[...heard],last:Date.now()});
   });
+  function afterComparison(kind,fields) {
+    if (!available || !consent || !started) return;
+    const state = visit();
+    if (!state.last || state[kind]) return;
+    measure('comparison_'+kind,{...fields,clip:'mix_comparison'});
+    remember({...state,[kind]:true});
+  }
   document.addEventListener('click',event=>{
     const el=event.target.closest('[data-package]');
     if (!el || !Object.hasOwn(packageServices,el.dataset.package)) return;
     const fields={service_category:packageServices[el.dataset.package],service_package:el.dataset.package};
     if (el.matches('button')) measure('package_select',fields);
-    if (el.matches('a') && ['https://book.stripe.com','https://buy.stripe.com'].includes(el.origin))
+    if (el.matches('a') && ['https://book.stripe.com','https://buy.stripe.com'].includes(el.origin)) {
       measure('checkout_click',fields);
+      afterComparison('checkout',fields);
+    }
   });
   window.addEventListener('deric:inquiry-sent', event => {
     const {service, packageKey, inquiryId} = event.detail || {};
@@ -147,6 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const metaDetails = {content_category:service};
     if (matchedPackage) { googleDetails.service_package = matchedPackage; metaDetails.content_name = matchedPackage; }
     if (ga4Id) window.gtag('event', 'generate_lead', {...pageInfo(),...googleDetails});
+    afterComparison('inquiry',googleDetails);
     if (pixelId) window.fbq('track', 'Lead', metaDetails, {eventID:inquiryId});
   });
 });
